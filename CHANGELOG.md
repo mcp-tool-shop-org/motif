@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-01
+
+- fix(deps): migrate pnpm overrides to pnpm-workspace.yaml and resolve 78 advisories (#35)
+- fix(deps): upgrade site Astro 7 / Starlight 0.43 to resolve all 11 site/ advisories (#36)
+
 ## [1.3.0] - 2026-08-22
 
 ### Added
