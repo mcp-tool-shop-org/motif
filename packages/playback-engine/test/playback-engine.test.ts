@@ -433,7 +433,9 @@ describe("Transport", () => {
     // Mock AudioContext constructor
     vi.stubGlobal(
       "AudioContext",
-      vi.fn(() => createMockAudioContext()),
+      vi.fn(function () {
+        return createMockAudioContext();
+      }),
     );
 
     globalThis.fetch = vi.fn(() =>
@@ -1054,11 +1056,15 @@ describe("CueRenderer — clip rendering", () => {
   beforeEach(() => {
     vi.stubGlobal(
       "AudioContext",
-      vi.fn(() => createMockAudioContext()),
+      vi.fn(function () {
+        return createMockAudioContext();
+      }),
     );
     vi.stubGlobal(
       "OfflineAudioContext",
-      vi.fn(() => createMockOfflineContext()),
+      vi.fn(function () {
+        return createMockOfflineContext();
+      }),
     );
   });
 
@@ -1311,7 +1317,7 @@ describe("B1 — AudioContext creation failure", () => {
   it("sets error state with a helpful message when AudioContext is unavailable", async () => {
     vi.stubGlobal(
       "AudioContext",
-      vi.fn(() => {
+      vi.fn(function () {
         throw new Error("AudioContext not allowed");
       }),
     );
@@ -1339,7 +1345,9 @@ describe("B2 — AudioContext resume failure", () => {
 
     vi.stubGlobal(
       "AudioContext",
-      vi.fn(() => suspendedCtx),
+      vi.fn(function () {
+        return suspendedCtx;
+      }),
     );
 
     globalThis.fetch = vi.fn(() =>
@@ -1367,7 +1375,9 @@ describe("B3 — handleError stops playback", () => {
     const mockCtx = createMockAudioContext();
     vi.stubGlobal(
       "AudioContext",
-      vi.fn(() => mockCtx),
+      vi.fn(function () {
+        return mockCtx;
+      }),
     );
 
     // First call succeeds (playScene loads), second call triggers error
