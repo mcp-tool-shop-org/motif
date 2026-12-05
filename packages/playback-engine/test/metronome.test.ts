@@ -119,7 +119,9 @@ describe("Transport — Metronome", () => {
     vi.useFakeTimers();
     // Inject mock AudioContext
     originalAudioContext = globalThis.AudioContext;
-    (globalThis as any).AudioContext = vi.fn(() => createMockAudioContext());
+    (globalThis as any).AudioContext = vi.fn(function () {
+      return createMockAudioContext();
+    });
     transport = new Transport();
   });
 

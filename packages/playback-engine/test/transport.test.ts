@@ -248,7 +248,9 @@ describe("Transport — state transitions", () => {
   beforeEach(() => {
     vi.stubGlobal(
       "AudioContext",
-      vi.fn(() => createMockAudioContext()),
+      vi.fn(function () {
+        return createMockAudioContext();
+      }),
     );
     globalThis.fetch = vi.fn(() =>
       Promise.resolve({
@@ -324,7 +326,9 @@ describe("Transport — event emission", () => {
   beforeEach(() => {
     vi.stubGlobal(
       "AudioContext",
-      vi.fn(() => createMockAudioContext()),
+      vi.fn(function () {
+        return createMockAudioContext();
+      }),
     );
     globalThis.fetch = vi.fn(() =>
       Promise.resolve({
@@ -398,7 +402,9 @@ describe("Transport — stop while playing", () => {
   beforeEach(() => {
     vi.stubGlobal(
       "AudioContext",
-      vi.fn(() => createMockAudioContext()),
+      vi.fn(function () {
+        return createMockAudioContext();
+      }),
     );
     globalThis.fetch = vi.fn(() =>
       Promise.resolve({
@@ -449,7 +455,9 @@ describe("Transport — dispose", () => {
   beforeEach(() => {
     vi.stubGlobal(
       "AudioContext",
-      vi.fn(() => createMockAudioContext()),
+      vi.fn(function () {
+        return createMockAudioContext();
+      }),
     );
     globalThis.fetch = vi.fn(() =>
       Promise.resolve({

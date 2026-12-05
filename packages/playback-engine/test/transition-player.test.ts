@@ -249,7 +249,9 @@ describe("TransitionPlayer — crossfade mode", () => {
     vi.useFakeTimers();
     vi.stubGlobal(
       "AudioContext",
-      vi.fn(() => createMockAudioContext()),
+      vi.fn(function () {
+        return createMockAudioContext();
+      }),
     );
     globalThis.fetch = vi.fn(() =>
       Promise.resolve({
@@ -303,7 +305,9 @@ describe("TransitionPlayer — immediate mode", () => {
   beforeEach(() => {
     vi.stubGlobal(
       "AudioContext",
-      vi.fn(() => createMockAudioContext()),
+      vi.fn(function () {
+        return createMockAudioContext();
+      }),
     );
     globalThis.fetch = vi.fn(() =>
       Promise.resolve({
@@ -348,7 +352,9 @@ describe("TransitionPlayer — stinger-then-switch mode", () => {
     vi.useFakeTimers();
     vi.stubGlobal(
       "AudioContext",
-      vi.fn(() => createMockAudioContext()),
+      vi.fn(function () {
+        return createMockAudioContext();
+      }),
     );
     globalThis.fetch = vi.fn(() =>
       Promise.resolve({
@@ -388,7 +394,9 @@ describe("TransitionPlayer — cooldown-fade mode", () => {
     vi.useFakeTimers();
     vi.stubGlobal(
       "AudioContext",
-      vi.fn(() => createMockAudioContext()),
+      vi.fn(function () {
+        return createMockAudioContext();
+      }),
     );
     globalThis.fetch = vi.fn(() =>
       Promise.resolve({
@@ -444,7 +452,9 @@ describe("TransitionPlayer — bar-sync mode", () => {
     vi.useFakeTimers();
     vi.stubGlobal(
       "AudioContext",
-      vi.fn(() => createMockAudioContext()),
+      vi.fn(function () {
+        return createMockAudioContext();
+      }),
     );
     globalThis.fetch = vi.fn(() =>
       Promise.resolve({
@@ -550,7 +560,9 @@ describe("TransitionPlayer — no rule fallback", () => {
   beforeEach(() => {
     vi.stubGlobal(
       "AudioContext",
-      vi.fn(() => createMockAudioContext()),
+      vi.fn(function () {
+        return createMockAudioContext();
+      }),
     );
     globalThis.fetch = vi.fn(() =>
       Promise.resolve({
@@ -599,7 +611,9 @@ describe("TransitionPlayer — cancellation", () => {
     vi.useFakeTimers();
     vi.stubGlobal(
       "AudioContext",
-      vi.fn(() => createMockAudioContext()),
+      vi.fn(function () {
+        return createMockAudioContext();
+      }),
     );
     globalThis.fetch = vi.fn(() =>
       Promise.resolve({
