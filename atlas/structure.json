@@ -36,7 +36,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "973301e4e1dd070932c702de56e6bba47b8a46403cd5d46a53fc823e62db5276",
+          "hash": "26e2b9455030c864039fe0878ee9c434c86b6c0d4dcad60c4df6efd990a1e49a",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -44,7 +44,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "e031627564029ee59daa892ff67f63b16275dbb5aa10ffe0c088ad670315f5a6",
+          "hash": "2dbfa6b0cedb84fa5f78b9e39df8ee9559ea48c37afc3628e06ffc7d1ff788c2",
           "path": ".github/workflows/release.yml"
         }
       ],
@@ -101,7 +101,7 @@
           "path": "packages/asset-index/README.zh.md"
         },
         {
-          "hash": "4845e6d28def6425764a11e946ec599c657c65d5b55c190b7b2cbffe59a29fe5",
+          "hash": "996d9e0794b97ec7618682d19366375a39775d3ee9e6f658c0adcc3bddb975d7",
           "path": "packages/asset-index/package.json"
         },
         {
@@ -274,7 +274,7 @@
           "path": "packages/audio-engine/README.zh.md"
         },
         {
-          "hash": "f29cc5ca332f660ba759c1b199836772e6882125e77f14d80efdb950eac032c0",
+          "hash": "3afa36a3905b8417717494ccc006607b69753c68a78e8eaae77cb58cc243a8d9",
           "path": "packages/audio-engine/package.json"
         },
         {
@@ -468,7 +468,7 @@
           "path": "packages/automation/README.zh.md"
         },
         {
-          "hash": "4e8a3e73feae1b5cb56335ff76495c363cdda78aeb3f5f88275717688adaa953",
+          "hash": "7fefd90ab66eaa6a08867de5a792b7c83b9bf7c858eab94de513353eb9667449",
           "path": "packages/automation/package.json"
         },
         {
@@ -663,7 +663,7 @@
           "path": "packages/clip-engine/README.zh.md"
         },
         {
-          "hash": "ac36aca4124abee893b628cce737749037767b8329615872a77bfed07e7e4b2f",
+          "hash": "635ca7f10a9ae1dc1f5278d73cf2c52cfd906d0a51dffcce467142a222d79c64",
           "path": "packages/clip-engine/package.json"
         },
         {
@@ -1344,7 +1344,7 @@
           "path": "packages/instrument-rack/README.zh.md"
         },
         {
-          "hash": "606afea9a0b5127bf0b66eae7bd33b926b87f78fd37971ffe9b516b432a9eebb",
+          "hash": "3ae7e226381a8b584868e55c3c9deb6b5558c91336aaa517d32faa72520dfed0",
           "path": "packages/instrument-rack/package.json"
         },
         {
@@ -1605,7 +1605,7 @@
           "path": "packages/library/README.zh.md"
         },
         {
-          "hash": "caf428dc95deeb544c4caa82cea013748b72770cc385c6b7dad227390ea35dc8",
+          "hash": "8f7084a6b3e4f56c89726d8358207343033485fcfe7e0ae496307678d7855d05",
           "path": "packages/library/package.json"
         },
         {
@@ -1786,7 +1786,7 @@
           "path": "packages/music-theory/README.zh.md"
         },
         {
-          "hash": "4f83754abfc58c2e120a716e2e799f57aee52e50e84ef6e84e3ebc074b7c2bb5",
+          "hash": "8194ca95a082e2e01a671038806faddab694627c135635996b256345e7c87314",
           "path": "packages/music-theory/package.json"
         },
         {
@@ -2004,7 +2004,7 @@
           "path": "packages/playback-engine/README.zh.md"
         },
         {
-          "hash": "eedc507fcc008b8853bf0207719571f18707191f6d7fb97f678021b6de76d549",
+          "hash": "d230bdff8ac3ecce5750015b1c867297853eda95d30c88db8315043fd2b19b0a",
           "path": "packages/playback-engine/package.json"
         },
         {
@@ -2671,7 +2671,7 @@
           "path": "packages/review/README.zh.md"
         },
         {
-          "hash": "1430d3c84d161725adf28550ece40fc08df0605fa24975d1109eda3d705f39be",
+          "hash": "f49696417cc7c93a3cd0a7c7c071250e91e8ff67a69d0544a76021ccd1256372",
           "path": "packages/review/package.json"
         },
         {
@@ -2912,7 +2912,7 @@
           "path": ".prettierrc"
         },
         {
-          "hash": "4595ee035f79ddee683b66158f9938c5c8af023a3301850cd06e71913686fbb8",
+          "hash": "4f054960f690c5111ff5f8a23d36e3bbe422a74a62cdbe6423112d3c9dd09171",
           "path": "CHANGELOG.md"
         },
         {
@@ -2976,15 +2976,15 @@
           "path": "logo.png"
         },
         {
-          "hash": "b5c238633fc3aea07f90bebc30a28b683631e11baa2e169145e17f5c016d168c",
+          "hash": "98082fa5a280b1b177ca0577f9260570b184c34aca7e8bc775fe038e069a6920",
           "path": "package.json"
         },
         {
-          "hash": "2a8f981802073284704761ae2c2c5443b53a0772f816c5d5530e8de62cd05be3",
+          "hash": "c57a0192bed211e1a15acc3412958fac3c1e52453110bd64b70afd269ad807f9",
           "path": "pnpm-lock.yaml"
         },
         {
-          "hash": "8a6d333038a75d98f1b652eb24a404990ba044a7f66604031591fdc0a1299999",
+          "hash": "adae0b79330c6764e02fe6f686cc51622361cc4984268252a840f06d042c2a21",
           "path": "pnpm-workspace.yaml"
         },
         {
@@ -3061,7 +3061,7 @@
           "path": "packages/runtime-pack/README.zh.md"
         },
         {
-          "hash": "5366cebfb1b51ca466f75e47173cb728ca8c2c66449e9dec74c15b2339b8a88c",
+          "hash": "fc953c19cef19511a5fe7c79f9d3660a618120ffc822c53f25ac385a7f84ae73",
           "path": "packages/runtime-pack/package.json"
         },
         {
@@ -3257,7 +3257,7 @@
           "path": "packages/sample-lab/README.zh.md"
         },
         {
-          "hash": "2ae241ca3aa4de096de9c358ae0084cba1adad9c1c939b10d30cb3ff83a34847",
+          "hash": "55af32d8c8e1651d21734b9116caa4af3075aacd6cf744700eae4da56f8ee98f",
           "path": "packages/sample-lab/package.json"
         },
         {
@@ -4105,7 +4105,7 @@
           "path": "packages/scene-mapper/README.zh.md"
         },
         {
-          "hash": "9b5133606c51b13b5d7a1858c2b8db46b479a02613ceaa8b939ddbeb50bbb5f5",
+          "hash": "a537c7d8ddd2c72b8f3fbd64665b57a709c43bd4fa45c1186c34a9198b2ab882",
           "path": "packages/scene-mapper/package.json"
         },
         {
@@ -4500,7 +4500,7 @@
           "path": "packages/schema/README.zh.md"
         },
         {
-          "hash": "e8817311b8bd8b83d530717f2833fda76afe3fa910d5e48be09556dfc9de0e34",
+          "hash": "fa85088e9bd549d43c86b26abec8d216dba41cde91c1dfc6c50b22f4ca64a304",
           "path": "packages/schema/package.json"
         },
         {
@@ -4675,7 +4675,7 @@
           "path": "packages/score-map/README.zh.md"
         },
         {
-          "hash": "3e5198f3c1062bc9dd64f9e0250132889396764455fe6dd88883ebb51aeaf4cc",
+          "hash": "f3626f25fe12e75b41aa85a837ef7fb9ee216c24c8a856341f6e86f0fbce89a6",
           "path": "packages/score-map/package.json"
         },
         {
@@ -5065,15 +5065,15 @@
       "externals": 0,
       "files": [
         {
-          "hash": "c7620afd3a34b19de5f41b18a11e31cee1daa757ae57f42a036e4960617b6c5a",
+          "hash": "313f9c374acc460026e16cf6206bc79235eb8f7e185db513453b3a9621e76a0e",
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "beeeebe640d54152f200a02dd81fad785b6dd701f08530899aebbb8f7ec4ea0b",
+          "hash": "012f68263b0f7a3cac8caa5afff3a70b7ee2200cec9ea1cf1b81ee71b25d6f13",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "347b7f4d16c6610d475bf065bb4d57f273006a89d856caef33ad8a9ef198a950",
+          "hash": "435aecf8748f193faa424f02d7a210d1951169fa3a99d0f43ce5dd28260aca61",
           "path": "site/package.json"
         },
         {
@@ -5261,7 +5261,7 @@
           "path": "apps/studio/next.config.js"
         },
         {
-          "hash": "5ebdca11713dca8b6d8346e28e2ffea06489fafc7948d0e6ec225fe2b4516059",
+          "hash": "bf8a1e679e112307319e42b87f34aa7da6703fbb9c24c98f6022ec8058b7e8a9",
           "path": "apps/studio/package.json"
         },
         {
@@ -6512,7 +6512,7 @@
           "path": "packages/test-kit/fixtures/starter-pack.json"
         },
         {
-          "hash": "b6954e293d86415b6c949a0f346f8255274a20858ae0002310f2d678d74d83f0",
+          "hash": "6ae52a24b78f16334d9faac22f8a13c2e687a0ef7034d0e916ade318e06c0197",
           "path": "packages/test-kit/package.json"
         },
         {
@@ -6603,7 +6603,7 @@
           "path": "packages/ui/README.zh.md"
         },
         {
-          "hash": "d57bc0a7c2af7f6c6f5a7a766e6b0761efcb81ee83e1def1c063baa47852d4c1",
+          "hash": "4a247c70c74b79798f6c2c15afa6c080bfc431e711e470634ef3d7aea2e7a0d7",
           "path": "packages/ui/package.json"
         },
         {
@@ -9425,7 +9425,7 @@
   ],
   "engine": "1.26.0",
   "generatedFrom": {
-    "commit": "02d048bd02bbedf365e8d4e0954dba5ceb320ce7",
+    "commit": "e80966f9f389bc90c20316a6ae0ece5f30c0c023",
     "tracked": 594
   },
   "landings": [
@@ -9860,6 +9860,17 @@
         }
       ],
       "target": "site/src/content/docs/handbook/workflows",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "site/astro.config.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "tsconfig.json",
       "writers": []
     }
   ],
