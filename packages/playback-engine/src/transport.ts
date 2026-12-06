@@ -67,7 +67,9 @@ export class Transport {
         this.errorMessage =
           "Audio engine unavailable. Your browser may not support Web Audio, or audio is blocked by browser policy.";
         this.setState("error");
-        throw new Error(this.errorMessage + (detail ? ` (${detail})` : ""));
+        throw new Error(this.errorMessage + (detail ? ` (${detail})` : ""), {
+          cause: err,
+        });
       }
       this.loader = new AssetLoader(this.ctx);
       this.scenePlayer = new ScenePlayer(this.ctx, this.loader);
