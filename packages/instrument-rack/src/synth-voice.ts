@@ -170,9 +170,8 @@ export class SynthVoice implements InstrumentVoice {
     env.connect(output);
 
     // ── LFO modulation ──
-    let lfoOsc: OscillatorNode | null = null;
     if (p.lfoRate > 0 && p.lfoDepth > 0) {
-      lfoOsc = ctx.createOscillator();
+      const lfoOsc = ctx.createOscillator();
       lfoOsc.type = p.lfoWaveform;
       lfoOsc.frequency.setValueAtTime(p.lfoRate, startTime);
 

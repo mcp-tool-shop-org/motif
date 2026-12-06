@@ -130,6 +130,7 @@ export class AssetLoader {
         if (err instanceof DOMException && err.name === "AbortError") {
           throw new Error(
             `Audio asset '${asset.id}' timed out after ${AssetLoader.LOAD_TIMEOUT_MS / 1000}s. Check your network connection.`,
+            { cause: err },
           );
         }
         throw err;
