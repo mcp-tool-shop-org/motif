@@ -136,15 +136,23 @@ export function simulateTimeline(
 export function validateTimeline(timeline: SessionTimeline): string[] {
   const warnings: string[] = [];
 
+  if (!Number.isFinite(timeline.durationMs) || timeline.durationMs < 0) {
+    warnings.push("Timeline durationMs must be a non-negative finite number");
+  }
+
   if (timeline.events.length === 0) {
     warnings.push("Timeline has no events");
   }
 
-  // Check events are sorted
-  for (let i = 1; i < timeline.events.length; i++) {
-    if (timeline.events[i].timeMs < timeline.events[i - 1].timeMs) {
+  // Check events are finite, non-negative, and sorted
+  for (let i = 0; i < timeline.events.length; i++) {
+    const t = timeline.events[i].timeMs;
+    if (!Number.isFinite(t) || t < 0) {
+      warnings.push(`Event at index ${i} has invalid timeMs (${t})`);
+    }
+    if (i > 0 && t < timeline.events[i - 1].timeMs) {
       warnings.push(
-        `Event at index ${i} (${timeline.events[i].timeMs}ms) is before previous event (${timeline.events[i - 1].timeMs}ms)`,
+        `Event at index ${i} (${t}ms) is before previous event (${timeline.events[i - 1].timeMs}ms)`,
       );
     }
   }

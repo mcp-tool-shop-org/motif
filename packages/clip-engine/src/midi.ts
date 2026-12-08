@@ -33,7 +33,12 @@ export function readVLQ(view: DataView, offset: number): [number, number] {
  * Returns the bytes as a Uint8Array.
  */
 export function writeVLQ(value: number): Uint8Array {
-  if (value < 0) throw new Error("VLQ value must be non-negative");
+  if (!Number.isFinite(value) || value < 0) {
+    throw new Error("VLQ value must be non-negative");
+  }
+  if (!Number.isInteger(value) || value > 0x0fffffff) {
+    throw new Error("VLQ value must be an integer <= 0x0fffffff");
+  }
 
   if (value === 0) return new Uint8Array([0]);
 
@@ -42,11 +47,11 @@ export function writeVLQ(value: number): Uint8Array {
 
   // Build bytes from least significant to most significant
   bytes.unshift(v & 0x7f);
-  v >>= 7;
+  v >>>= 7;
 
   while (v > 0) {
     bytes.unshift((v & 0x7f) | 0x80);
-    v >>= 7;
+    v >>>= 7;
   }
 
   return new Uint8Array(bytes);
@@ -60,6 +65,9 @@ export function writeVLQ(value: number): Uint8Array {
  */
 export function parseMidi(buffer: ArrayBuffer): MidiFile {
   const view = new DataView(buffer);
+  if (view.byteLength < 14) {
+    throw new Error("Invalid MIDI file: missing MThd header");
+  }
   let pos = 0;
 
   // ── Header chunk: "MThd" ──
@@ -76,6 +84,9 @@ export function parseMidi(buffer: ArrayBuffer): MidiFile {
 
   const headerLength = view.getUint32(pos);
   pos += 4;
+  if (headerLength < 6 || pos + headerLength > view.byteLength) {
+    throw new Error("Invalid MIDI file: invalid header length");
+  }
 
   const format = view.getUint16(pos);
   pos += 2;
@@ -97,6 +108,9 @@ export function parseMidi(buffer: ArrayBuffer): MidiFile {
   const tracks: MidiTrack[] = [];
 
   for (let t = 0; t < numTracks && pos < view.byteLength; t++) {
+    if (pos + 8 > view.byteLength) {
+      throw new Error("Truncated MIDI: incomplete track header");
+    }
     const trackTag = String.fromCharCode(
       view.getUint8(pos),
       view.getUint8(pos + 1),
@@ -113,6 +127,9 @@ export function parseMidi(buffer: ArrayBuffer): MidiFile {
     pos += 4;
 
     const trackEnd = pos + trackLength;
+    if (trackEnd > view.byteLength) {
+      throw new Error("Truncated MIDI: track extends past end of buffer");
+    }
     const track = parseTrack(view, pos, trackEnd);
     tracks.push(track);
     pos = trackEnd;
@@ -127,6 +144,12 @@ function parseTrack(view: DataView, start: number, end: number): MidiTrack {
   let runningStatus = 0;
   let trackName: string | undefined;
 
+  const requireBytes = (count: number) => {
+    if (pos + count > end) {
+      throw new Error("Truncated MIDI: unexpected end of track data");
+    }
+  };
+
   while (pos < end) {
     // Read delta time
     const [deltaTicks, vlqBytes] = readVLQ(view, pos);
@@ -135,6 +158,7 @@ function parseTrack(view: DataView, start: number, end: number): MidiTrack {
     if (pos >= end) break;
 
     let statusByte = view.getUint8(pos);
+    let consumedStatus = false;
 
     // Handle running status: if high bit is not set, reuse previous status
     if (statusByte < 0x80) {
@@ -142,6 +166,7 @@ function parseTrack(view: DataView, start: number, end: number): MidiTrack {
       // Don't advance pos — this byte is a data byte
     } else {
       pos++;
+      consumedStatus = true;
       runningStatus = statusByte;
     }
 
@@ -150,6 +175,7 @@ function parseTrack(view: DataView, start: number, end: number): MidiTrack {
 
     if (type === 0x90) {
       // Note On
+      requireBytes(2);
       const pitch = view.getUint8(pos++);
       const velocity = view.getUint8(pos++);
 
@@ -161,22 +187,27 @@ function parseTrack(view: DataView, start: number, end: number): MidiTrack {
       }
     } else if (type === 0x80) {
       // Note Off
+      requireBytes(2);
       const pitch = view.getUint8(pos++);
       const velocity = view.getUint8(pos++);
       events.push({ deltaTicks, type: "note-off", channel, pitch, velocity });
     } else if (type === 0xa0 || type === 0xb0 || type === 0xe0) {
       // Polyphonic aftertouch, Control Change, Pitch Bend — 2 data bytes
+      requireBytes(2);
       pos += 2;
       events.push({ deltaTicks, type: "other" });
     } else if (type === 0xc0 || type === 0xd0) {
       // Program Change, Channel Aftertouch — 1 data byte
+      requireBytes(1);
       pos += 1;
       events.push({ deltaTicks, type: "other" });
     } else if (statusByte === 0xff) {
       // Meta event
+      requireBytes(1);
       const metaType = view.getUint8(pos++);
       const [metaLength, metaVlqBytes] = readVLQ(view, pos);
       pos += metaVlqBytes;
+      requireBytes(metaLength);
 
       if (metaType === 0x51 && metaLength === 3) {
         // Tempo: 3 bytes = microseconds per beat
@@ -203,11 +234,14 @@ function parseTrack(view: DataView, start: number, end: number): MidiTrack {
     } else if (statusByte === 0xf0 || statusByte === 0xf7) {
       // SysEx
       const [sysexLength, sysexVlqBytes] = readVLQ(view, pos);
-      pos += sysexVlqBytes + sysexLength;
+      pos += sysexVlqBytes;
+      requireBytes(sysexLength);
+      pos += sysexLength;
       events.push({ deltaTicks, type: "other" });
       runningStatus = 0;
     } else {
-      // Unknown — skip (shouldn't happen in valid MIDI)
+      // Unknown or orphaned data byte without running status — always advance
+      if (!consumedStatus) pos++;
       events.push({ deltaTicks, type: "other" });
     }
   }
@@ -228,6 +262,9 @@ export function midiToClipNotes(
   track: MidiTrack,
   ticksPerBeat: number,
 ): ClipNote[] {
+  if (!Number.isFinite(ticksPerBeat) || ticksPerBeat <= 0) {
+    throw new Error("ticksPerBeat must be a positive finite number");
+  }
   const notes: ClipNote[] = [];
 
   // Track absolute tick positions
@@ -284,6 +321,12 @@ export function clipNotesToMidi(
   bpm: number,
   ticksPerBeat = 480,
 ): ArrayBuffer {
+  if (!Number.isFinite(bpm) || bpm <= 0) {
+    throw new Error("bpm must be a positive finite number");
+  }
+  if (!Number.isFinite(ticksPerBeat) || ticksPerBeat <= 0 || ticksPerBeat > 0x7fff) {
+    throw new Error("ticksPerBeat must be a positive finite number <= 32767");
+  }
   // Build the track data
   const trackBytes = buildTrackData(notes, bpm, ticksPerBeat);
 

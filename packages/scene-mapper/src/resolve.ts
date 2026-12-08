@@ -53,8 +53,9 @@ export function resolveScene(
 
   // Sort: higher priority first, pack order as tie-breaker
   matched.sort((a, b) => {
-    const pDiff = b.eval.priority - a.eval.priority;
-    if (pDiff !== 0) return pDiff;
+    if (b.eval.priority !== a.eval.priority) {
+      return b.eval.priority > a.eval.priority ? 1 : -1;
+    }
     return a.index - b.index;
   });
 

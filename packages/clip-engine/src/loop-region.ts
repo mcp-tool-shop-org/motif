@@ -7,27 +7,26 @@ import type { LoopRegion } from "@motif-studio/schema";
 export function validateLoopRegion(region: LoopRegion): string[] {
   const errors: string[] = [];
 
-  if (region.loopStartMs < 0) {
+  if (!Number.isFinite(region.loopStartMs) || region.loopStartMs < 0) {
     errors.push("loopStartMs must be >= 0");
   }
-  if (region.loopEndMs <= region.loopStartMs) {
+  if (!Number.isFinite(region.loopEndMs) || region.loopEndMs <= region.loopStartMs) {
     errors.push("loopEndMs must be greater than loopStartMs");
   }
 
   const duration = region.loopEndMs - region.loopStartMs;
 
   if (region.crossfadeDurationMs != null) {
-    if (region.crossfadeDurationMs < 0) {
+    if (!Number.isFinite(region.crossfadeDurationMs) || region.crossfadeDurationMs < 0) {
       errors.push("crossfadeDurationMs must be >= 0");
-    }
-    if (region.crossfadeDurationMs > duration) {
+    } else if (Number.isFinite(duration) && region.crossfadeDurationMs > duration) {
       errors.push(
         `crossfadeDurationMs (${region.crossfadeDurationMs}) exceeds loop region duration (${duration})`,
       );
     }
   }
 
-  if (region.count != null && region.count < 0) {
+  if (region.count != null && (!Number.isFinite(region.count) || region.count < 0)) {
     errors.push("count must be >= 0");
   }
 
@@ -107,18 +106,14 @@ export function crossfadeGain(
   if (xfade <= 0) return 1;
 
   const loopPos = positionMs - region.loopStartMs;
+  if (loopPos < 0) return 1;
+
   const duration = loopDurationMs(region);
+  if (duration <= 0) return 0;
 
-  // Fade-in at loop start (skip for first iteration — intro plays clean)
-  if (!isFirstIteration && loopPos < xfade) {
-    return loopPos / xfade;
-  }
-
-  // Fade-out at loop end
+  const fadeIn = !isFirstIteration && loopPos < xfade ? loopPos / xfade : 1;
   const remaining = duration - loopPos;
-  if (remaining < xfade) {
-    return Math.max(0, remaining / xfade);
-  }
+  const fadeOut = remaining < xfade ? remaining / xfade : 1;
 
-  return 1;
+  return Math.max(0, Math.min(1, Math.min(fadeIn, fadeOut)));
 }

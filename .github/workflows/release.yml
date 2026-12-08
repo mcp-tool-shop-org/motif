@@ -1,71 +1,112 @@
 name: Release
 
-# Publishes every public @motif-studio package to npm when a GitHub release is
-# published.
+# Publishes every public @motif-studio package to npm via OIDC Trusted Publishing
+# (NO NPM_TOKEN) and seals a signed, attested immutable GitHub Release (draft-first).
 #
 # THE FILENAME IS LOAD-BEARING. npm's Trusted Publisher config for these
 # packages names this workflow (`release.yml`) explicitly, and npm checks that
 # name in the OIDC token claim. Renaming or moving this file breaks publishing
 # until the Trusted Publisher entry is updated to match on npmjs.com.
 #
-# Auth is OIDC — there is deliberately no NPM_TOKEN here, and none is needed.
-# `id-token: write` is what lets npm mint a short-lived credential for this
-# exact repo + workflow, so no long-lived publish token exists to leak.
-#
 # pnpm is pinned to 10.x through the root `packageManager` field, which matters:
-# pnpm 10 publishes correctly over OIDC, and pnpm 11.0.8 regressed it to a 404
-# (pnpm/pnpm#11513). Do not float this to 11 without re-verifying a publish.
+# pnpm 10 packs workspace:* dependencies cleanly, while pnpm 11.0.8 regressed
+# OIDC publishing (pnpm/pnpm#11513). Node 24 ships npm >= 11.5.1 natively for
+# OIDC Trusted Publishing without any unpinned `npm install -g`.
 
-# Published releases only — deliberately no `workflow_dispatch` and no push
-# trigger. A manual dispatch would happily publish whatever versions sit on the
-# branch it was run from, and npm versions are immutable and un-unpublishable
-# after 72 hours. To retry a failed publish, re-run this workflow from the
-# Actions tab on the run that failed, or set the release back to draft and
-# publish it again.
 on:
-  release:
-    types: [published]
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag (e.g. v1.3.1) to verify or release"
+        required: true
+        type: string
+      dry_run:
+        description: "Prove verify/audit/pack gates without publishing or creating a release"
+        required: false
+        type: boolean
+        default: true
+
+permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ inputs.tag || github.ref }}
   cancel-in-progress: false
 
 jobs:
-  publish:
+  verify:
+    name: Verify tag, build, audit & tests
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
-      id-token: write
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      version: ${{ steps.tag.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Build the tag that was released, not whatever main points at now.
-          ref: ${{ github.event.release.tag_name || github.ref }}
+          ref: ${{ inputs.tag || github.ref }}
           repository: ${{ github.repository }}
           persist-credentials: false
-          fetch-depth: 1
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      # NO `registry-url` here, deliberately. Setting it makes setup-node write
-      # an .npmrc containing `//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}`.
-      # Under OIDC there is no such token, so it expands to an empty placeholder,
-      # the request authenticates as nobody, and npm answers `404 PUT` — which is
-      # what it returns instead of 403 when you cannot write to a package that
-      # already exists. Trusted Publishing is never reached. Leaving the registry
-      # unset lets pnpm's own OIDC path mint the credential. (Measured: the first
-      # v1.3.0 attempt died exactly this way on @motif-studio/test-kit.)
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version: "24"
           cache: pnpm
+
+      - name: Resolve release tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          TAG="${INPUT_TAG:-$REF_NAME}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Verify release tag matches public package versions
+        env:
+          RESOLVED_TAG: ${{ steps.tag.outputs.tag }}
+          RESOLVED_VERSION: ${{ steps.tag.outputs.version }}
+        run: |
+          if [ "${RESOLVED_TAG}" = "${RESOLVED_VERSION}" ]; then
+            echo "::error::Release tag '${RESOLVED_TAG}' must start with 'v'"
+            exit 1
+          fi
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const expected = process.env.RESOLVED_VERSION;
+            for (const entry of fs.readdirSync("packages")) {
+              const pkgPath = path.join("packages", entry, "package.json");
+              if (!fs.existsSync(pkgPath)) continue;
+              const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+              if (pkg.private === true) continue;
+              if (pkg.version !== expected) {
+                console.error(`::error::${pkg.name} version (${pkg.version}) does not match tag version (${expected})`);
+                process.exit(1);
+              }
+            }
+            console.log(`All public packages match version ${expected}`);
+          '
 
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      # Gate the publish on the same checks CI runs. A release tag that cannot
-      # build or pass its tests must not reach the registry, where versions are
-      # immutable and un-unpublishable after 72 hours.
+      - name: Audit production dependencies
+        run: pnpm audit --prod --audit-level=high
+
+      - name: Audit site dependencies
+        run: npm audit --prefix site --audit-level=high
+
+      - name: Lint
+        run: pnpm lint
+
       - name: Typecheck
         run: pnpm typecheck
 
@@ -75,22 +116,170 @@ jobs:
       - name: Test
         run: pnpm vitest run
 
-      # Publish with npm, pack with pnpm — each does the half it is good at.
-      #
-      # npm has native OIDC Trusted Publishing from 11.5.1; Node 22 still ships
-      # npm 10, so upgrade it explicitly. pnpm 10.32.1 does NOT attempt OIDC —
-      # `pnpm publish` here fails ENEEDAUTH, having never tried to mint a
-      # credential.
-      #
-      # But only pnpm can rewrite the `workspace:*` interdependencies into real
-      # versions; publishing these package.json files as they sit on disk would
-      # ship manifests no consumer could install. So `pnpm pack` builds the
-      # tarball (verified: it emits `"@motif-studio/schema": "1.3.0"`, not
-      # `workspace:*`) and `npm publish <tarball>` sends it under OIDC.
-      - name: Publish packages
+  stage-draft:
+    name: Attest, sign & stage draft GitHub Release
+    needs: verify
+    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.verify.outputs.tag }}
+          repository: ${{ github.repository }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: pnpm
+
+      - name: Install & build
         run: |
-          npm install -g npm@latest
-          echo "npm $(npm --version) — OIDC Trusted Publishing needs >= 11.5.1"
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: Pack release tarballs and checksums
+        env:
+          PKG_VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist-tarballs
+          for dir in packages/*/; do
+            [ -f "${dir}package.json" ] || continue
+            private=$(node -p "require('./${dir}package.json').private === true")
+            if [ "$private" = "true" ]; then
+              continue
+            fi
+            (cd "$dir" && pnpm pack --pack-destination "$GITHUB_WORKSPACE/dist-tarballs" >/dev/null)
+          done
+          pushd dist-tarballs >/dev/null
+          sha256sum *.tgz > "checksums-${PKG_VERSION}.txt"
+          cat "checksums-${PKG_VERSION}.txt"
+          popd >/dev/null
+
+      - name: Attest SLSA build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: "dist-tarballs/*"
+
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@881c63bd87e389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Keyless Cosign sign release artifacts (.sigstore.json)
+        run: |
+          set -euo pipefail
+          for artifact in dist-tarballs/*.tgz dist-tarballs/checksums-*.txt; do
+            cosign sign-blob --yes --bundle "${artifact}.sigstore.json" "${artifact}"
+          done
+
+      - name: Extract CHANGELOG section for release notes
+        id: notes
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          awk -v ver="$VERSION" '
+            $0 ~ ("^## \\[" ver "\\]") {flag=1; next}
+            flag && /^## \[/ {exit}
+            flag {print}
+          ' CHANGELOG.md > release-notes.md
+          if [ -s release-notes.md ]; then
+            echo "have_notes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "have_notes=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create or update draft GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.verify.outputs.tag }}
+          HAVE_NOTES: ${{ steps.notes.outputs.have_notes }}
+        run: |
+          set -euo pipefail
+          if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            IS_DRAFT="$(gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" --json isDraft --jq '.isDraft')"
+            if [ "${IS_DRAFT}" = "true" ]; then
+              gh release upload "${TAG}" dist-tarballs/* --clobber --repo "${GITHUB_REPOSITORY}"
+            else
+              echo "::error::Immutable release ${TAG} is already published; refusing to mutate it."
+              exit 1
+            fi
+          else
+            if [ "${HAVE_NOTES}" = "true" ]; then
+              gh release create "${TAG}" \
+                --repo "${GITHUB_REPOSITORY}" \
+                --draft \
+                --verify-tag \
+                --title "${TAG}" \
+                --notes-file release-notes.md \
+                dist-tarballs/*
+            else
+              gh release create "${TAG}" \
+                --repo "${GITHUB_REPOSITORY}" \
+                --draft \
+                --verify-tag \
+                --title "${TAG}" \
+                --generate-notes \
+                dist-tarballs/*
+            fi
+          fi
+
+  publish-npm:
+    name: Publish packages to npm via OIDC
+    needs: stage-draft
+    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.verify.outputs.tag }}
+          repository: ${{ github.repository }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # NO `registry-url` here, deliberately. Setting it makes setup-node write
+      # an .npmrc containing `//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}`,
+      # which shadows OIDC Trusted Publishing with an empty token placeholder.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: pnpm
+
+      - name: Verify npm supports OIDC Trusted Publishing (>= 11.5.1)
+        run: |
+          NPM_VER="$(npm --version)"
+          echo "npm ${NPM_VER}"
+          node -e '
+            const [maj, min, pat] = process.argv[1].split(".").map(Number);
+            if (maj < 11 || (maj === 11 && (min < 5 || (min === 5 && pat < 1)))) {
+              console.error(`::error::npm >= 11.5.1 is required for OIDC trusted publishing, got ${process.argv[1]}`);
+              process.exit(1);
+            }
+          ' "${NPM_VER}"
+
+      - name: Install & build
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: Publish packages
+        env:
+          PKG_VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          set -euo pipefail
           published=0
           for dir in packages/*/; do
             [ -f "${dir}package.json" ] || continue
@@ -100,10 +289,34 @@ jobs:
               echo "skip $name (private)"
               continue
             fi
+            if npm view "${name}@${PKG_VERSION}" version >/dev/null 2>&1; then
+              echo "::notice::${name}@${PKG_VERSION} is already published on npm; skipping."
+              continue
+            fi
             echo "::group::publish $name"
             tarball=$(cd "$dir" && pnpm pack --pack-destination "$RUNNER_TEMP" | tail -1)
-            npm publish "$tarball" --access public
+            npm publish "$tarball" --provenance --access public
             published=$((published + 1))
             echo "::endgroup::"
           done
           echo "published $published package(s)"
+
+  publish-release:
+    name: Seal immutable GitHub Release
+    needs: [verify, stage-draft, publish-npm]
+    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Publish draft GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.verify.outputs.tag }}
+        run: |
+          set -euo pipefail
+          IS_DRAFT="$(gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" --json isDraft --jq '.isDraft')"
+          if [ "${IS_DRAFT}" = "true" ]; then
+            gh release edit "${TAG}" --draft=false --repo "${GITHUB_REPOSITORY}"
+          fi

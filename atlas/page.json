@@ -117,26 +117,68 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 6,
       "assigned": 0,
-      "changed": 6,
+      "changed": 25,
       "moved": 0,
-      "parts": 2,
+      "parts": 10,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.",
+        "subjects": [
+          ".github/workflows/pages.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release now also starts when a tag matching `v*` is pushed; by hand.",
+        "subjects": [
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release no longer starts when a release is published.",
+        "subjects": [
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 2 more changes to doors.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": "CHANGELOG.md is now also read by .github/workflows/release.yml.",
+        "subjects": [
+          "CHANGELOG.md",
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/ is now read by CONTRIBUTING.md.",
+        "subjects": [
+          "site/",
+          "CONTRIBUTING.md"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-05; 6 files changed content.",
+        "sentence": "6 files added and 25 changed content, across 10 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "30c8de88edbe1f85063c68d28e0ec32d08c2f9b1",
-      "generatedAt": "2026-12-05T19:35:44.630Z"
+      "commit": "9d7c3fa5d49b719bdaa744b29d48de3d6859fc33",
+      "generatedAt": "2026-12-05T22:40:46.882Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -190,9 +232,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "9d7c3fa5d49b719bdaa744b29d48de3d6859fc33",
+  "commit": "a9d55cf57a08c021c910d4a53aaad3fac0fd0c6d",
   "defaultBranch": "main",
-  "derived": "23 parts, mostly TypeScript (277 files), CSS (3), JavaScript (3) and Astro (1). Work enters through 19 doors; CI and Release each reach 17 parts, and CI is followed because a pull request goes through it. It publishes @motif-studio/asset-index (packages/asset-index), @motif-studio/audio-engine (packages/audio-engine), @motif-studio/automation (packages/automation), @motif-studio/clip-engine (packages/clip-engine), @motif-studio/instrument-rack (packages/instrument-rack), @motif-studio/library (packages/library), @motif-studio/music-theory (packages/music-theory), @motif-studio/playback-engine (packages/playback-engine), @motif-studio/review (packages/review), @motif-studio/runtime-pack (packages/runtime-pack), @motif-studio/sample-lab (packages/sample-lab), @motif-studio/scene-mapper (packages/scene-mapper), @motif-studio/schema (packages/schema), @motif-studio/score-map (packages/score-map), @motif-studio/test-kit (packages/test-kit) and @motif-studio/ui (packages/ui) to npm. It deploys a site to GitHub Pages. People import @motif-studio/asset-index, @motif-studio/audio-engine, @motif-studio/automation, @motif-studio/clip-engine, @motif-studio/instrument-rack, @motif-studio/library, @motif-studio/music-theory, @motif-studio/playback-engine, @motif-studio/review, @motif-studio/runtime-pack and 6 more.",
+  "derived": "23 parts, mostly TypeScript (281 files), CSS (3), JavaScript (3) and Astro (1). Work enters through 20 doors; CI and Release each reach 17 parts, and CI is followed because a pull request goes through it. It publishes @motif-studio/asset-index (packages/asset-index), @motif-studio/audio-engine (packages/audio-engine), @motif-studio/automation (packages/automation), @motif-studio/clip-engine (packages/clip-engine), @motif-studio/instrument-rack (packages/instrument-rack), @motif-studio/library (packages/library), @motif-studio/music-theory (packages/music-theory), @motif-studio/playback-engine (packages/playback-engine), @motif-studio/review (packages/review), @motif-studio/runtime-pack (packages/runtime-pack), @motif-studio/sample-lab (packages/sample-lab), @motif-studio/scene-mapper (packages/scene-mapper), @motif-studio/schema (packages/schema), @motif-studio/score-map (packages/score-map), @motif-studio/test-kit (packages/test-kit) and @motif-studio/ui (packages/ui) to npm. It deploys a site to GitHub Pages. People import @motif-studio/asset-index, @motif-studio/audio-engine, @motif-studio/automation, @motif-studio/clip-engine, @motif-studio/instrument-rack, @motif-studio/library, @motif-studio/music-theory, @motif-studio/playback-engine, @motif-studio/review, @motif-studio/runtime-pack and 6 more.",
   "doors": [
     {
       "builds": [
@@ -243,7 +285,7 @@
         {
           "boundary": "clip-engine",
           "depth": 0,
-          "files": 21
+          "files": 22
         },
         {
           "boundary": "instrument-rack",
@@ -283,17 +325,17 @@
         {
           "boundary": "scene-mapper",
           "depth": 0,
-          "files": 22
+          "files": 23
         },
         {
           "boundary": "schema",
           "depth": 0,
-          "files": 9
+          "files": 10
         },
         {
           "boundary": "score-map",
           "depth": 0,
-          "files": 19
+          "files": 20
         },
         {
           "boundary": "studio",
@@ -349,7 +391,7 @@
         "packages/ui/test/"
       ],
       "runsCount": 35,
-      "runsMore": 73,
+      "runsMore": 77,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -380,9 +422,10 @@
         "packages/ui/src/"
       ],
       "checks": [
-        "apps/studio/next-env.d.ts"
+        "apps/studio/next-env.d.ts",
+        "apps/studio/src/"
       ],
-      "checksCount": 1,
+      "checksCount": 2,
       "checksMore": 0,
       "file": ".github/workflows/release.yml",
       "id": ".github/workflows/release.yml",
@@ -408,7 +451,7 @@
         {
           "boundary": "clip-engine",
           "depth": 0,
-          "files": 21
+          "files": 22
         },
         {
           "boundary": "instrument-rack",
@@ -448,17 +491,17 @@
         {
           "boundary": "scene-mapper",
           "depth": 0,
-          "files": 22
+          "files": 23
         },
         {
           "boundary": "schema",
           "depth": 0,
-          "files": 9
+          "files": 10
         },
         {
           "boundary": "score-map",
           "depth": 0,
-          "files": 19
+          "files": 20
         },
         {
           "boundary": "studio",
@@ -514,13 +557,15 @@
         "packages/ui/test/"
       ],
       "runsCount": 35,
-      "runsMore": 73,
+      "runsMore": 77,
       "sends": [
-        "publishes @motif-studio/asset-index (packages/asset-index), @motif-studio/audio-engine (packages/audio-engine), @motif-studio/automation (packages/automation), @motif-studio/clip-engine (packages/clip-engine), @motif-studio/instrument-rack (packages/instrument-rack), @motif-studio/library (packages/library), @motif-studio/music-theory (packages/music-theory), @motif-studio/playback-engine (packages/playback-engine), @motif-studio/review (packages/review), @motif-studio/runtime-pack (packages/runtime-pack), @motif-studio/sample-lab (packages/sample-lab), @motif-studio/scene-mapper (packages/scene-mapper), @motif-studio/schema (packages/schema), @motif-studio/score-map (packages/score-map), @motif-studio/test-kit (packages/test-kit) and @motif-studio/ui (packages/ui) to npm"
+        "uploads dist-tarballs/* and files named at run time to the release",
+        "publishes @motif-studio/asset-index (packages/asset-index), @motif-studio/audio-engine (packages/audio-engine), @motif-studio/automation (packages/automation), @motif-studio/clip-engine (packages/clip-engine), @motif-studio/instrument-rack (packages/instrument-rack), @motif-studio/library (packages/library), @motif-studio/music-theory (packages/music-theory), @motif-studio/playback-engine (packages/playback-engine), @motif-studio/review (packages/review), @motif-studio/runtime-pack (packages/runtime-pack), @motif-studio/sample-lab (packages/sample-lab), @motif-studio/scene-mapper (packages/scene-mapper), @motif-studio/schema (packages/schema), @motif-studio/score-map (packages/score-map), @motif-studio/test-kit (packages/test-kit) and @motif-studio/ui (packages/ui) to npm, and creates a GitHub release, (on a run by hand, only with dry_run false)"
       ],
       "stages": [],
       "triggers": [
-        "when a release is published"
+        "when a tag matching `v*` is pushed",
+        "or by hand"
       ]
     },
     {
@@ -546,11 +591,35 @@
       "runsCount": 2,
       "runsMore": 0,
       "sends": [
-        "deploys the site"
+        "deploys the site on a push to main or by hand"
       ],
       "stages": [],
       "triggers": [
+        "on a pull request to main touching 2 paths",
         "on a push to main touching 2 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`23 3 * * 0`), Sunday at 03:23 UTC",
         "or by hand"
       ]
     },
@@ -1187,7 +1256,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-05T22:40:46.882Z",
+  "generatedAt": "2026-12-08T20:02:58.208Z",
   "limits": [
     "1 import could not be resolved: `apps/studio/next-env.d.ts` imports `./.next/types/routes.d.ts`, which a build generates.",
     "8 reads use paths built at run time and are not named here.",
@@ -1235,12 +1304,12 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 77,
+  "testFiles": 81,
   "testedBy": {
     "asset-index": 13,
     "audio-engine": 19,
     "automation": 15,
-    "clip-engine": 30,
+    "clip-engine": 31,
     "instrument-rack": 30,
     "library": 13,
     "music-theory": 16,
@@ -1248,9 +1317,9 @@
     "review": 14,
     "runtime-pack": 16,
     "sample-lab": 15,
-    "scene-mapper": 34,
-    "schema": 61,
-    "score-map": 30,
+    "scene-mapper": 35,
+    "schema": 65,
+    "score-map": 31,
     "studio": 29,
     "test-kit": 19,
     "ui": 13

@@ -7,6 +7,7 @@ export function createScoreProfile(id: string, name: string): ScoreProfile {
 
 /** Check if a BPM falls within the profile's tempo range. */
 export function isTempoInRange(profile: ScoreProfile, bpm: number): boolean {
+  if (!Number.isFinite(bpm)) return false;
   if (profile.tempoMin != null && bpm < profile.tempoMin) return false;
   if (profile.tempoMax != null && bpm > profile.tempoMax) return false;
   return true;
@@ -14,6 +15,7 @@ export function isTempoInRange(profile: ScoreProfile, bpm: number): boolean {
 
 /** Check if an intensity value falls within the profile's range. */
 export function isIntensityInRange(profile: ScoreProfile, intensity: number): boolean {
+  if (!Number.isFinite(intensity)) return false;
   if (profile.intensityMin != null && intensity < profile.intensityMin) return false;
   if (profile.intensityMax != null && intensity > profile.intensityMax) return false;
   return true;
