@@ -631,7 +631,7 @@
       },
       {
         "commits": 14,
-        "lines": 495,
+        "lines": 489,
         "path": "atlas/README.md"
       },
       {
@@ -641,12 +641,12 @@
       },
       {
         "commits": 14,
-        "lines": 3040,
+        "lines": 2994,
         "path": "atlas/page.json"
       },
       {
         "commits": 14,
-        "lines": 13627,
+        "lines": 13748,
         "path": "atlas/statistics.json"
       },
       {
@@ -1031,7 +1031,7 @@
       },
       {
         "commits": 1,
-        "lines": 206,
+        "lines": 207,
         "path": "packages/scene-mapper/test/fuzz.test.ts"
       },
       {
@@ -1255,9 +1255,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-08T20:06:27.744Z",
+  "generatedAt": "2026-12-08T20:11:56.670Z",
   "generatedFrom": {
-    "commit": "320db72f9bd754db9e9092a0d6654c1ad1d45681"
+    "commit": "56ef43ceee431015d8da39352f7faf5e39834501"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1377,7 +1377,7 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-08T15:03:34-05:00",
+    "headDate": "2026-12-08T15:09:33-05:00",
     "inScopeFiles": 605,
     "pinnedStart": null,
     "priorFloor": "fallen",
@@ -1386,7 +1386,7 @@
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-11T20:03:34.000Z",
+    "since": "2026-06-11T20:09:33.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
