@@ -44,7 +44,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "5e3668a6962deefb355681e09517ba5edf8e2ded6fa0fdafa889c650ed51b3c4",
+          "hash": "e2cf867c902bf9895cc6d76781c2e8892f23f258389c9a5fcd7f6ea4cc10efb9",
           "path": ".github/workflows/release.yml"
         },
         {
@@ -20309,7 +20309,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "320db72f9bd754db9e9092a0d6654c1ad1d45681",
+    "commit": "56ef43ceee431015d8da39352f7faf5e39834501",
     "tracked": 600
   },
   "landings": [
