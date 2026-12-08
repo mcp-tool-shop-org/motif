@@ -9142,7 +9142,7 @@
           "path": "packages/scene-mapper/src/types.ts"
         },
         {
-          "hash": "e7afa3e719f2ac113986c7b2191591f0b8f9e0d01df57a2c13a440fdd668334d",
+          "hash": "3110964db475b4448a6e56b6d97263126a6602888d3317525ebaa0c88477e33b",
           "importNames": [
             {
               "form": "import",
@@ -20309,7 +20309,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "a9d55cf57a08c021c910d4a53aaad3fac0fd0c6d",
+    "commit": "320db72f9bd754db9e9092a0d6654c1ad1d45681",
     "tracked": 600
   },
   "landings": [

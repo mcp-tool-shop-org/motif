@@ -90,7 +90,8 @@ describe("scene-mapper — property-based fuzzing", () => {
       fc.property(
         fc.array(bindingArb, { maxLength: 12 }),
         gameStateArb,
-        (bindings, state) => {
+        (rawBindings, state) => {
+          const bindings = rawBindings.map((b, idx) => ({ ...b, id: `b-${idx}` }));
           const pack = makePack(bindings);
           const r1 = resolveScene(pack, state);
           const r2 = resolveScene(pack, state);

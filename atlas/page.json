@@ -117,68 +117,26 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 6,
+      "added": 0,
       "assigned": 0,
-      "changed": 25,
+      "changed": 1,
       "moved": 0,
-      "parts": 10,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.",
-        "subjects": [
-          ".github/workflows/pages.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Release now also starts when a tag matching `v*` is pushed; by hand.",
-        "subjects": [
-          ".github/workflows/release.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Release no longer starts when a release is published.",
-        "subjects": [
-          ".github/workflows/release.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 2 more changes to doors.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "CHANGELOG.md is now also read by .github/workflows/release.yml.",
-        "subjects": [
-          "CHANGELOG.md",
-          ".github/workflows/release.yml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "site/ is now read by CONTRIBUTING.md.",
-        "subjects": [
-          "site/",
-          "CONTRIBUTING.md"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "6 files added and 25 changed content, across 10 parts.",
+        "sentence": "Nothing structural changed since 2026-12-08; 1 file changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "9d7c3fa5d49b719bdaa744b29d48de3d6859fc33",
-      "generatedAt": "2026-12-05T22:40:46.882Z"
+      "commit": "a9d55cf57a08c021c910d4a53aaad3fac0fd0c6d",
+      "generatedAt": "2026-12-08T20:02:58.208Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
@@ -232,7 +190,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "a9d55cf57a08c021c910d4a53aaad3fac0fd0c6d",
+  "commit": "320db72f9bd754db9e9092a0d6654c1ad1d45681",
   "defaultBranch": "main",
   "derived": "23 parts, mostly TypeScript (281 files), CSS (3), JavaScript (3) and Astro (1). Work enters through 20 doors; CI and Release each reach 17 parts, and CI is followed because a pull request goes through it. It publishes @motif-studio/asset-index (packages/asset-index), @motif-studio/audio-engine (packages/audio-engine), @motif-studio/automation (packages/automation), @motif-studio/clip-engine (packages/clip-engine), @motif-studio/instrument-rack (packages/instrument-rack), @motif-studio/library (packages/library), @motif-studio/music-theory (packages/music-theory), @motif-studio/playback-engine (packages/playback-engine), @motif-studio/review (packages/review), @motif-studio/runtime-pack (packages/runtime-pack), @motif-studio/sample-lab (packages/sample-lab), @motif-studio/scene-mapper (packages/scene-mapper), @motif-studio/schema (packages/schema), @motif-studio/score-map (packages/score-map), @motif-studio/test-kit (packages/test-kit) and @motif-studio/ui (packages/ui) to npm. It deploys a site to GitHub Pages. People import @motif-studio/asset-index, @motif-studio/audio-engine, @motif-studio/automation, @motif-studio/clip-engine, @motif-studio/instrument-rack, @motif-studio/library, @motif-studio/music-theory, @motif-studio/playback-engine, @motif-studio/review, @motif-studio/runtime-pack and 6 more.",
   "doors": [
@@ -1256,7 +1214,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-08T20:02:58.208Z",
+  "generatedAt": "2026-12-08T20:06:27.744Z",
   "limits": [
     "1 import could not be resolved: `apps/studio/next-env.d.ts` imports `./.next/types/routes.d.ts`, which a build generates.",
     "8 reads use paths built at run time and are not named here.",
