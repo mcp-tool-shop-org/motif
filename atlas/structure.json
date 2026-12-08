@@ -32,20 +32,24 @@
       "externals": 0,
       "files": [
         {
-          "hash": "6f181da351ace346d7c18f10606d707e822ee08b46d0e8ee8e565bc2092e3362",
+          "hash": "51cf7564aea499f5b708f89b7c896b0213ace746314069ede63a7cdcfad900a6",
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "bd36a72d5ff38c7c0a68af7ff42a49210c6e782eaaa4eda33ec9271d574082d4",
+          "hash": "9dc3f6eb05685f8f98890e327bbbd35f53d417916cc7e1366a6d04a2a7773a95",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "85cd3bce34eed249cdfb2a6426dcd2e31070e0e607faef144aed74d039dc3cec",
+          "hash": "3e3893539a61f7d45609106eb6768ffe7d3a08ccca9fc7a2a311b5c0ce8047fd",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "2dbfa6b0cedb84fa5f78b9e39df8ee9559ea48c37afc3628e06ffc7d1ff788c2",
+          "hash": "5e3668a6962deefb355681e09517ba5edf8e2ded6fa0fdafa889c650ed51b3c4",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "db8e3a283e1fb220eeff7d80c1668bf71a47c1fdd3c4479f913a29dbdd8ee5ac",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -1527,7 +1531,7 @@
           "path": "packages/clip-engine/README.zh.md"
         },
         {
-          "hash": "635ca7f10a9ae1dc1f5278d73cf2c52cfd906d0a51dffcce467142a222d79c64",
+          "hash": "9c009dfb7fb898704d2829fe7d0eae386b17f646ef2008ce7cbebfcd34e21237",
           "path": "packages/clip-engine/package.json"
         },
         {
@@ -1820,7 +1824,7 @@
             "ticksPerBar",
             "ticksToSeconds"
           ],
-          "hash": "c90833539481d1f5fe497892ee2b44e7cb4937fed5c2765b0952155fa87c971e",
+          "hash": "62fe518c87768ff8f20c63d225a51724e9472160362ea77146b9a8ea864ad654",
           "importNames": [
             {
               "form": "import",
@@ -2000,7 +2004,7 @@
             "totalLoopDurationMs",
             "validateLoopRegion"
           ],
-          "hash": "a2ad8bb74e2223b1f6a6114bc045507d8a39cadf4b7f0f249f8f3ac244526418",
+          "hash": "96c4cbf8df20360cac694707ac7855cdeca6559270915a112a8dc7b2d76cc920",
           "importNames": [
             {
               "form": "import",
@@ -2053,25 +2057,70 @@
             {
               "in": "writeVLQ",
               "kind": "throw",
-              "line": 36
+              "line": 37
+            },
+            {
+              "in": "writeVLQ",
+              "kind": "throw",
+              "line": 40
             },
             {
               "in": "parseMidi",
               "kind": "throw",
-              "line": 73
+              "line": 69
             },
             {
               "in": "parseMidi",
               "kind": "throw",
-              "line": 92
+              "line": 81
             },
             {
               "in": "parseMidi",
               "kind": "throw",
-              "line": 109
+              "line": 88
+            },
+            {
+              "in": "parseMidi",
+              "kind": "throw",
+              "line": 103
+            },
+            {
+              "in": "parseMidi",
+              "kind": "throw",
+              "line": 112
+            },
+            {
+              "in": "parseMidi",
+              "kind": "throw",
+              "line": 123
+            },
+            {
+              "in": "parseMidi",
+              "kind": "throw",
+              "line": 131
+            },
+            {
+              "in": "requireBytes",
+              "kind": "throw",
+              "line": 149
+            },
+            {
+              "in": "midiToClipNotes",
+              "kind": "throw",
+              "line": 266
+            },
+            {
+              "in": "clipNotesToMidi",
+              "kind": "throw",
+              "line": 325
+            },
+            {
+              "in": "clipNotesToMidi",
+              "kind": "throw",
+              "line": 328
             }
           ],
-          "hash": "a00935c0a1095172040ed9db6a56d121e3bfc3663eddafb5f469bd3fb663c293",
+          "hash": "9eb4a941523675c0be10200a0d068a8010c1f07fed845c727e82760ca650c018",
           "importNames": [
             {
               "form": "import",
@@ -2507,6 +2556,86 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "f5c5a9dcb75e490a95447812055667d66c10c39e927fa750baee18655ee4eec9",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "ClipNote",
+                  "type": true
+                },
+                {
+                  "name": "Cue",
+                  "type": true
+                },
+                {
+                  "name": "LoopRegion",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40motif-studio/schema",
+              "specifier": "@motif-studio/schema",
+              "typeOnly": true
+            }
+          ],
+          "importOrder": [
+            "packages/schema/src/index.ts",
+            "packages/clip-engine/src/index.ts"
+          ],
+          "importsFiles": [
+            "packages/clip-engine/src/index.ts",
+            "packages/schema/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/clip-engine/package.json",
+              "purl": "pkg:npm/%40motif-studio/schema"
+            },
+            {
+              "manifest": "packages/clip-engine/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/clip-engine/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/clip-engine/test/fuzz.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "0d7327bfb6cc4da3d7eda611668e1af1814fafde6c380d5bc9653070f938525a",
           "importNames": [
             {
@@ -2821,7 +2950,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 30,
+      "testedBy": 31,
       "unresolvedSites": 0
     },
     {
@@ -3295,10 +3424,10 @@
             {
               "in": "stop",
               "kind": "catch",
-              "line": 229
+              "line": 228
             }
           ],
-          "hash": "86c142db00c20859cb6115f3700f0244453380f57d7d2365340091083583e026",
+          "hash": "df72e31255fdf3b4e0ab2d37050179c5f3aa1c102844ea565bcc4af491d4668e",
           "importNames": [
             {
               "form": "import",
@@ -4140,7 +4269,7 @@
             "transposeAndSnap",
             "transposeInKey"
           ],
-          "hash": "e5d64482cce7d4bc019695f0b758663143100ed27a8d8914bdbe6e5fc7dc549c",
+          "hash": "682b4cb44d9c6b137e33641f598a6827f338909710f27ad16bac4ae3369907ec",
           "importOrder": [
             "packages/music-theory/src/types.ts",
             "packages/music-theory/src/scales.ts"
@@ -4185,7 +4314,7 @@
             "rhythmicVariation",
             "thinNotes"
           ],
-          "hash": "6acf6b90581ecc41c1b308c84cc9081343c12c5ef6fb7ba006a36624a0cb3a18",
+          "hash": "afa4bc9e5d68a35b8b413c2be7058cfb9407377c2027986e0f21c91055a36120",
           "importOrder": [
             "packages/music-theory/src/types.ts",
             "packages/music-theory/src/scales.ts"
@@ -4490,25 +4619,25 @@
             {
               "in": "loadAsset",
               "kind": "throw",
-              "line": 135
+              "line": 136
             },
             {
               "in": "loadAsset",
               "kind": "throw",
-              "line": 141
+              "line": 142
             },
             {
               "in": "loadAsset",
               "kind": "throw",
-              "line": 154
+              "line": 155
             },
             {
               "in": "loadAsset",
               "kind": "throw",
-              "line": 161
+              "line": 162
             }
           ],
-          "hash": "5b442c6680d922f54ce5597583975b75d432bcb02d93e391919512ead3381ad1",
+          "hash": "d27a00869c201bfb3aa002dcb2ad8dd31b8653fac071d3233701d1c6dd402d95",
           "importNames": [
             {
               "form": "import",
@@ -5082,50 +5211,50 @@
             {
               "in": "ensureResumed",
               "kind": "catch",
-              "line": 128
+              "line": 130
             },
             {
               "in": "ensureResumed",
               "kind": "throw",
-              "line": 133
+              "line": 135
             },
             {
               "in": "playScene",
               "kind": "catch",
-              "line": 152
+              "line": 154
             },
             {
               "in": "switchScene",
               "kind": "catch",
-              "line": 173
+              "line": 175
             },
             {
               "in": "playSequence",
               "kind": "catch",
-              "line": 190
+              "line": 192
             },
             {
               "in": "stopMetronome",
               "kind": "catch",
-              "line": 299
+              "line": 301
             },
             {
               "in": "playCue",
               "kind": "catch",
-              "line": 332
+              "line": 334
             },
             {
               "in": "jumpToSection",
               "kind": "catch",
-              "line": 349
+              "line": 351
             },
             {
               "in": "emit",
               "kind": "catch",
-              "line": 582
+              "line": 584
             }
           ],
-          "hash": "a3fee804005c4296e898de3142eba7759ea5a12cf99aaf1479da089703d93b67",
+          "hash": "46d2bb23e9b0d92b563ab91b9ff229538a11d3a8b8daca4a408abf53416a3e2b",
           "importNames": [
             {
               "form": "import",
@@ -6333,6 +6462,10 @@
           "path": "CHANGELOG.md"
         },
         {
+          "hash": "b5d5b56cb74fda29996d26485d463a323c30a61c653d48576acb72b53d7761bb",
+          "path": "CONTRIBUTING.md"
+        },
+        {
           "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
           "path": "LICENSE"
         },
@@ -6357,7 +6490,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "8e1bd1a8d39da5647f6d2529d0efad9ba82bc115477b2897f7326a5a9396db41",
+          "hash": "22255a14192dc383b63a96dce221a711cac1d47950ff50e50534001fcaf319af",
           "path": "README.md"
         },
         {
@@ -6373,7 +6506,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "2080f8b02c482a63e76a1250d8c7d1907470e0b7d5cf479656b9e32655157243",
+          "hash": "d53e2b09a79c8884e42c74327ac567ff1402a29807a7c198dc72f27e9b2604f4",
           "path": "SECURITY.md"
         },
         {
@@ -6445,11 +6578,11 @@
           "path": "logo.png"
         },
         {
-          "hash": "98082fa5a280b1b177ca0577f9260570b184c34aca7e8bc775fe038e069a6920",
+          "hash": "8335e7f202c9bbf59c04323910a9a65dec1b48e7d1f1861b8caa25f291144c4e",
           "path": "package.json"
         },
         {
-          "hash": "d7f3e9b173d7b8afe05a6b02a9bc28bad9b4a649b023c0de35d80b51e47f317f",
+          "hash": "75191c487127f4500541d8a45988cc39527f72be71214fffae7273dc606f328d",
           "path": "pnpm-lock.yaml"
         },
         {
@@ -8507,7 +8640,7 @@
           "path": "packages/scene-mapper/README.zh.md"
         },
         {
-          "hash": "a537c7d8ddd2c72b8f3fbd64665b57a709c43bd4fa45c1186c34a9198b2ab882",
+          "hash": "a9af85b0423abba6d12e9980334637e8a71b10c82a8ebc6d41e3c0e6f1eba22e",
           "path": "packages/scene-mapper/package.json"
         },
         {
@@ -8556,7 +8689,7 @@
           "exports": [
             "evaluateCondition"
           ],
-          "hash": "c898b9ea7c715af66720ce82258f624ee68c4f8aae97ac4e660fd089dfa52180",
+          "hash": "3333656275dd07e58a59c2af0304fbdf5a520ff10790eec66be018b2073311ca",
           "importNames": [
             {
               "form": "import",
@@ -8849,7 +8982,7 @@
             "evaluateBindings",
             "resolveScene"
           ],
-          "hash": "14050365c1599cda918b8d7d63df67fcfa4f173706e9a097b3a032db71e49a95",
+          "hash": "644681b63eca309c15c2c93f543959795a7e6b045fb9d54c3a98775c1788b393",
           "importNames": [
             {
               "form": "import",
@@ -8893,7 +9026,7 @@
             "simulateTimeline",
             "validateTimeline"
           ],
-          "hash": "9b284a9d3267f2e69f2ca8c47e28ae8af0725e711639419e1b95a243dcacaaee",
+          "hash": "7f4b870bc7e217ec465f9d7cea118e3ad0e8173b752110e52d25d91ed90de134",
           "importNames": [
             {
               "form": "import",
@@ -9007,6 +9140,86 @@
             }
           ],
           "path": "packages/scene-mapper/src/types.ts"
+        },
+        {
+          "hash": "3110964db475b4448a6e56b6d97263126a6602888d3317525ebaa0c88477e33b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "SoundtrackPack",
+                  "type": true
+                },
+                {
+                  "name": "TriggerBinding",
+                  "type": true
+                },
+                {
+                  "name": "TriggerCondition",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40motif-studio/schema",
+              "specifier": "@motif-studio/schema",
+              "typeOnly": true
+            }
+          ],
+          "importOrder": [
+            "packages/schema/src/index.ts",
+            "packages/scene-mapper/src/index.ts"
+          ],
+          "importsFiles": [
+            "packages/scene-mapper/src/index.ts",
+            "packages/schema/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/scene-mapper/package.json",
+              "purl": "pkg:npm/%40motif-studio/schema"
+            },
+            {
+              "manifest": "packages/scene-mapper/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/scene-mapper/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/scene-mapper/test/fuzz.test.ts",
+          "testFramework": "vitest"
         },
         {
           "hash": "5caa0e01b4c2b291a0be12f56f5ba47780b765f9b41b4dc1c78840d4a4d1e60b",
@@ -9889,7 +10102,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 34,
+      "testedBy": 35,
       "unresolvedSites": 0
     },
     {
@@ -9935,7 +10148,7 @@
           "path": "packages/schema/README.zh.md"
         },
         {
-          "hash": "fa85088e9bd549d43c86b26abec8d216dba41cde91c1dfc6c50b22f4ca64a304",
+          "hash": "5fb4e57c39f6e526080c901cab7826ccbf89fc4255116ab3845558328cc13a62",
           "path": "packages/schema/package.json"
         },
         {
@@ -10059,6 +10272,56 @@
             "packages/schema/src/types.ts"
           ],
           "path": "packages/schema/src/validate.ts"
+        },
+        {
+          "hash": "4ba0d467f4d8deda0fae61c4fed93a63065ade8678632ea27bbdf9cbf1a8df4f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/schema/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/schema/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/schema/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/schema/test/fuzz.test.ts",
+          "testFramework": "vitest"
         },
         {
           "hash": "397b4f39384f7080d9d9ccaadbc9174920c6a619a3df8d4fa86682e2b3727797",
@@ -10222,7 +10485,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 61,
+      "testedBy": 65,
       "unresolvedSites": 0
     },
     {
@@ -10268,7 +10531,7 @@
           "path": "packages/score-map/README.zh.md"
         },
         {
-          "hash": "f3626f25fe12e75b41aa85a837ef7fb9ee216c24c8a856341f6e86f0fbce89a6",
+          "hash": "ec7ae780048d241e48fe5719f86479d9aaf5b27311fb2fd690d3c07f6b1325e1",
           "path": "packages/score-map/package.json"
         },
         {
@@ -10864,7 +11127,7 @@
             "matchingPaletteTags",
             "mergeProfiles"
           ],
-          "hash": "574d35710bbcf140c14e990c356703d9745e6ebd8503447b21664568d2162caf",
+          "hash": "0cb1d5333f5c81c0ab8eb29a0d671fff143c26b9a7522448a7e42ee648173896",
           "importNames": [
             {
               "form": "import",
@@ -11011,6 +11274,101 @@
             }
           ],
           "path": "packages/score-map/test/emotion-arc.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "d6d2d83bad928a4c36ad41aa5e99e62852c6fe061cc6d85645cbd9f81fe25e93",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "ACE_STEP_KEYSCALE_VALUES"
+                },
+                {
+                  "name": "CueFamily",
+                  "type": true
+                },
+                {
+                  "name": "DerivationRecord",
+                  "type": true
+                },
+                {
+                  "name": "EmotionTag",
+                  "type": true
+                },
+                {
+                  "name": "GeneratedCueRecord",
+                  "type": true
+                },
+                {
+                  "name": "ScoreMapEntry",
+                  "type": true
+                },
+                {
+                  "name": "ScoreProfile",
+                  "type": true
+                },
+                {
+                  "name": "SoundtrackPack",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40motif-studio/schema",
+              "specifier": "@motif-studio/schema",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/schema/src/index.ts",
+            "packages/score-map/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/score-map/package.json",
+              "purl": "pkg:npm/%40motif-studio/schema"
+            },
+            {
+              "manifest": "packages/score-map/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/score-map/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/score-map/test/fuzz.test.ts",
           "testFramework": "vitest"
         },
         {
@@ -11567,7 +11925,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 30,
+      "testedBy": 31,
       "unresolvedSites": 0
     },
     {
@@ -15696,7 +16054,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "9b328c4843431fa76d8de00008fc159e95f99a840211085ff3b8f25e53d14409",
+          "hash": "2538c32df706b7c62bc059cb61476c5c9396d3d0d3b8172495c41d49bf0e4179",
           "importNames": [
             {
               "form": "import",
@@ -16485,9 +16843,9 @@
           "dir": "",
           "job": "security-audit",
           "programs": [
-            "npx"
+            "npm"
           ],
-          "step": "Check for known vulnerabilities"
+          "step": "Audit site dependencies"
         }
       ],
       "elsewhere": [],
@@ -16573,8 +16931,7 @@
       "name": "CI",
       "permissions": [
         "contents:read",
-        "id-token:write",
-        "security-events:write"
+        "id-token:write"
       ],
       "pushes": false,
       "reach": [
@@ -16596,7 +16953,7 @@
         {
           "boundary": "clip-engine",
           "depth": 0,
-          "files": 21
+          "files": 22
         },
         {
           "boundary": "instrument-rack",
@@ -16636,17 +16993,17 @@
         {
           "boundary": "scene-mapper",
           "depth": 0,
-          "files": 22
+          "files": 23
         },
         {
           "boundary": "schema",
           "depth": 0,
-          "files": 9
+          "files": 10
         },
         {
           "boundary": "score-map",
           "depth": 0,
-          "files": 19
+          "files": 20
         },
         {
           "boundary": "studio",
@@ -17105,7 +17462,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 74,
+          "files": 78,
           "job": "ci",
           "junit": true,
           "runner": "vitest",
@@ -17170,6 +17527,26 @@
       ],
       "elsewhere": [],
       "file": ".github/workflows/pages.yml",
+      "gated": [
+        {
+          "jobs": [
+            "build",
+            "deploy"
+          ],
+          "pushes": false,
+          "sends": [
+            "deploysPages"
+          ],
+          "stages": [],
+          "when": {
+            "branches": [
+              "main"
+            ],
+            "byHand": true,
+            "event": "push"
+          }
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
@@ -17257,7 +17634,7 @@
       "runsCount": 2,
       "secrets": [],
       "sends": {
-        "deploysPages": true,
+        "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
         "opensIssuesOnFailure": false,
@@ -17268,6 +17645,16 @@
       },
       "stages": [],
       "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request",
+          "paths": [
+            ".github/workflows/pages.yml",
+            "site/**"
+          ]
+        },
         {
           "branches": [
             "main"
@@ -17291,11 +17678,28 @@
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 1,
+      "checksCount": 2,
       "commands": [
         {
           "dir": "",
-          "job": "publish",
+          "job": "verify",
+          "programs": [
+            "echo"
+          ],
+          "step": "Resolve release tag"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "echo",
+            "node"
+          ],
+          "step": "Verify release tag matches public package versions"
+        },
+        {
+          "dir": "",
+          "job": "verify",
           "programs": [
             "pnpm"
           ],
@@ -17303,7 +17707,31 @@
         },
         {
           "dir": "",
-          "job": "publish",
+          "job": "verify",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Audit production dependencies"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "Audit site dependencies"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Lint"
+        },
+        {
+          "dir": "",
+          "job": "verify",
           "programs": [
             "pnpm"
           ],
@@ -17311,7 +17739,7 @@
         },
         {
           "dir": "",
-          "job": "publish",
+          "job": "verify",
           "programs": [
             "pnpm"
           ],
@@ -17319,7 +17747,7 @@
         },
         {
           "dir": "",
-          "job": "publish",
+          "job": "verify",
           "programs": [
             "pnpm"
           ],
@@ -17327,8 +17755,77 @@
         },
         {
           "dir": "",
-          "job": "publish",
+          "job": "stage-draft",
           "programs": [
+            "pnpm"
+          ],
+          "step": "Install & build"
+        },
+        {
+          "dir": "",
+          "job": "stage-draft",
+          "programs": [
+            "cat",
+            "cd",
+            "mkdir",
+            "node",
+            "pnpm",
+            "popd",
+            "pushd",
+            "sha256sum"
+          ],
+          "step": "Pack release tarballs and checksums"
+        },
+        {
+          "dir": "",
+          "job": "stage-draft",
+          "programs": [
+            "cosign"
+          ],
+          "step": "Keyless Cosign sign release artifacts (.sigstore.json)"
+        },
+        {
+          "dir": "",
+          "job": "stage-draft",
+          "programs": [
+            "awk",
+            "echo"
+          ],
+          "step": "Extract CHANGELOG section for release notes"
+        },
+        {
+          "dir": "",
+          "job": "stage-draft",
+          "programs": [
+            "1",
+            "echo",
+            "gh"
+          ],
+          "step": "Create or update draft GitHub Release"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
+          "programs": [
+            "echo",
+            "node",
+            "npm"
+          ],
+          "step": "Verify npm supports OIDC Trusted Publishing (>= 11.5.1)"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Install & build"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
+          "programs": [
+            "1",
             "cd",
             "echo",
             "node",
@@ -17337,14 +17834,58 @@
             "tail"
           ],
           "step": "Publish packages"
+        },
+        {
+          "dir": "",
+          "job": "publish-release",
+          "programs": [
+            "gh"
+          ],
+          "step": "Publish draft GitHub Release"
         }
       ],
       "elsewhere": [],
       "file": ".github/workflows/release.yml",
+      "gated": [
+        {
+          "jobs": [
+            "publish-npm",
+            "publish-release",
+            "stage-draft"
+          ],
+          "pushes": false,
+          "sends": [
+            "publishesTo:npm",
+            "packages:{\"dir\":\"packages/asset-index\",\"name\":\"@motif-studio/asset-index\",\"registry\":\"npm\"}",
+            "packages:{\"dir\":\"packages/audio-engine\",\"name\":\"@motif-studio/audio-engine\",\"registry\":\"npm\"}",
+            "packages:{\"dir\":\"packages/automation\",\"name\":\"@motif-studio/automation\",\"registry\":\"npm\"}",
+            "packages:{\"dir\":\"packages/clip-engine\",\"name\":\"@motif-studio/clip-engine\",\"registry\":\"npm\"}",
+            "packages:{\"dir\":\"packages/instrument-rack\",\"name\":\"@motif-studio/instrument-rack\",\"registry\":\"npm\"}",
+            "packages:{\"dir\":\"packages/library\",\"name\":\"@motif-studio/library\",\"registry\":\"npm\"}",
+            "packages:{\"dir\":\"packages/music-theory\",\"name\":\"@motif-studio/music-theory\",\"registry\":\"npm\"}",
+            "packages:{\"dir\":\"packages/playback-engine\",\"name\":\"@motif-studio/playback-engine\",\"registry\":\"npm\"}",
+            "packages:{\"dir\":\"packages/review\",\"name\":\"@motif-studio/review\",\"registry\":\"npm\"}",
+            "packages:{\"dir\":\"packages/runtime-pack\",\"name\":\"@motif-studio/runtime-pack\",\"registry\":\"npm\"}",
+            "packages:{\"dir\":\"packages/sample-lab\",\"name\":\"@motif-studio/sample-lab\",\"registry\":\"npm\"}",
+            "packages:{\"dir\":\"packages/scene-mapper\",\"name\":\"@motif-studio/scene-mapper\",\"registry\":\"npm\"}",
+            "packages:{\"dir\":\"packages/schema\",\"name\":\"@motif-studio/schema\",\"registry\":\"npm\"}",
+            "packages:{\"dir\":\"packages/score-map\",\"name\":\"@motif-studio/score-map\",\"registry\":\"npm\"}",
+            "packages:{\"dir\":\"packages/test-kit\",\"name\":\"@motif-studio/test-kit\",\"registry\":\"npm\"}",
+            "packages:{\"dir\":\"packages/ui\",\"name\":\"@motif-studio/ui\",\"registry\":\"npm\"}",
+            "releases"
+          ],
+          "stages": [],
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
-          "name": "publish",
+          "name": "verify",
           "runsOn": [
             {
               "labels": [
@@ -17361,13 +17902,87 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
                 }
               ],
               "step": "2",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "24"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "stage-draft",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
+                }
+              ],
+              "step": "2",
+              "uses": "actions/setup-node",
+              "version": "24"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "publish-npm",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
+                }
+              ],
+              "step": "2",
+              "uses": "actions/setup-node",
+              "version": "24"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "publish-release",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
             }
           ]
         }
@@ -17375,13 +17990,27 @@
       "landings": [],
       "mentions": [
         {
-          "job": "publish",
+          "job": "stage-draft",
+          "path": "CHANGELOG.md"
+        },
+        {
+          "job": "publish-npm",
+          "path": "package.json"
+        },
+        {
+          "job": "stage-draft",
+          "path": "package.json"
+        },
+        {
+          "job": "verify",
           "path": "package.json"
         }
       ],
       "name": "Release",
       "permissions": [
+        "attestations:write",
         "contents:read",
+        "contents:write",
         "id-token:write"
       ],
       "pushes": false,
@@ -17404,7 +18033,7 @@
         {
           "boundary": "clip-engine",
           "depth": 0,
-          "files": 21
+          "files": 22
         },
         {
           "boundary": "instrument-rack",
@@ -17444,17 +18073,17 @@
         {
           "boundary": "scene-mapper",
           "depth": 0,
-          "files": 22
+          "files": 23
         },
         {
           "boundary": "schema",
           "depth": 0,
-          "files": 9
+          "files": 10
         },
         {
           "boundary": "score-map",
           "depth": 0,
-          "files": 19
+          "files": 20
         },
         {
           "boundary": "studio",
@@ -17475,14 +18104,38 @@
       "readers": [],
       "runs": [
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/next-env.d.ts",
           "runKind": "checks",
           "via": "turbo run typecheck → tsc apps/studio/tsconfig.json"
         },
         {
-          "job": "publish",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "apps/studio/next.config.js",
+          "runKind": "executes",
+          "via": "turbo run build → next build",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "job": "stage-draft",
+          "matched": true,
+          "path": "apps/studio/next.config.js",
+          "runKind": "executes",
+          "via": "turbo run build → next build",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/next.config.js",
           "runKind": "executes",
@@ -17490,126 +18143,160 @@
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
+          "matched": true,
+          "path": "apps/studio/src/",
+          "runKind": "checks",
+          "via": "turbo run lint → eslint"
+        },
+        {
+          "directory": true,
+          "job": "publish-npm",
+          "matched": true,
+          "path": "apps/studio/src/app/",
+          "runKind": "executes",
+          "via": "turbo run build → next build",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "directory": true,
+          "job": "stage-draft",
+          "matched": true,
+          "path": "apps/studio/src/app/",
+          "runKind": "executes",
+          "via": "turbo run build → next build",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/src/app/",
           "runKind": "executes",
           "via": "turbo run build → next build"
         },
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/test/asset-files.test.ts",
           "runKind": "executes",
           "via": "vitest apps/studio/vitest.config.ts"
         },
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/test/autosave.test.ts",
           "runKind": "executes",
           "via": "vitest apps/studio/vitest.config.ts"
         },
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/test/error-boundary.test.tsx",
           "runKind": "executes",
           "via": "vitest apps/studio/vitest.config.ts"
         },
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/test/export.test.tsx",
           "runKind": "executes",
           "via": "vitest apps/studio/vitest.config.ts"
         },
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/test/global-bpm.test.ts",
           "runKind": "executes",
           "via": "vitest apps/studio/vitest.config.ts"
         },
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/test/grounded-fold.test.ts",
           "runKind": "executes",
           "via": "vitest apps/studio/vitest.config.ts"
         },
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/test/index.test.ts",
           "runKind": "executes",
           "via": "vitest apps/studio/vitest.config.ts"
         },
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/test/keyboard-shortcuts.test.tsx",
           "runKind": "executes",
           "via": "vitest apps/studio/vitest.config.ts"
         },
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/test/library-fold.test.ts",
           "runKind": "executes",
           "via": "vitest apps/studio/vitest.config.ts"
         },
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/test/pack-fields.test.ts",
           "runKind": "executes",
           "via": "vitest apps/studio/vitest.config.ts"
         },
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/test/playback.test.tsx",
           "runKind": "executes",
           "via": "vitest apps/studio/vitest.config.ts"
         },
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/test/preview-store.test.ts",
           "runKind": "executes",
           "via": "vitest apps/studio/vitest.config.ts"
         },
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/test/preview.test.tsx",
           "runKind": "executes",
           "via": "vitest apps/studio/vitest.config.ts"
         },
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/test/save-shortcut.test.tsx",
           "runKind": "executes",
           "via": "vitest apps/studio/vitest.config.ts"
         },
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/test/store.test.ts",
           "runKind": "executes",
           "via": "vitest apps/studio/vitest.config.ts"
         },
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/test/studio.test.tsx",
           "runKind": "executes",
           "via": "vitest apps/studio/vitest.config.ts"
         },
         {
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "apps/studio/test/undo-redo.test.ts",
           "runKind": "executes",
@@ -17618,7 +18305,35 @@
         {
           "built": true,
           "directory": true,
-          "job": "publish",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "packages/asset-index/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/asset-index/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "stage-draft",
+          "matched": true,
+          "path": "packages/asset-index/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/asset-index/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "packages/asset-index/src/",
           "runKind": "executes",
@@ -17626,7 +18341,7 @@
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "packages/asset-index/test/",
           "runKind": "executes",
@@ -17635,7 +18350,35 @@
         {
           "built": true,
           "directory": true,
-          "job": "publish",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "packages/audio-engine/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/audio-engine/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "stage-draft",
+          "matched": true,
+          "path": "packages/audio-engine/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/audio-engine/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "packages/audio-engine/src/",
           "runKind": "executes",
@@ -17643,7 +18386,7 @@
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "packages/audio-engine/test/",
           "runKind": "executes",
@@ -17652,7 +18395,35 @@
         {
           "built": true,
           "directory": true,
-          "job": "publish",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "packages/automation/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/automation/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "stage-draft",
+          "matched": true,
+          "path": "packages/automation/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/automation/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "packages/automation/src/",
           "runKind": "executes",
@@ -17660,7 +18431,7 @@
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "packages/automation/test/",
           "runKind": "executes",
@@ -17669,7 +18440,35 @@
         {
           "built": true,
           "directory": true,
-          "job": "publish",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "packages/clip-engine/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/clip-engine/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "stage-draft",
+          "matched": true,
+          "path": "packages/clip-engine/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/clip-engine/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "packages/clip-engine/src/",
           "runKind": "executes",
@@ -17677,7 +18476,7 @@
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "packages/clip-engine/test/",
           "runKind": "executes",
@@ -17686,7 +18485,35 @@
         {
           "built": true,
           "directory": true,
-          "job": "publish",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "packages/instrument-rack/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/clip-engine/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "stage-draft",
+          "matched": true,
+          "path": "packages/instrument-rack/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/clip-engine/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "packages/instrument-rack/src/",
           "runKind": "executes",
@@ -17694,7 +18521,7 @@
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "packages/instrument-rack/test/",
           "runKind": "executes",
@@ -17703,7 +18530,35 @@
         {
           "built": true,
           "directory": true,
-          "job": "publish",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "packages/library/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/library/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "stage-draft",
+          "matched": true,
+          "path": "packages/library/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/library/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "packages/library/src/",
           "runKind": "executes",
@@ -17711,7 +18566,7 @@
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "packages/library/test/",
           "runKind": "executes",
@@ -17720,7 +18575,35 @@
         {
           "built": true,
           "directory": true,
-          "job": "publish",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "packages/music-theory/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/clip-engine/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "stage-draft",
+          "matched": true,
+          "path": "packages/music-theory/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/clip-engine/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "packages/music-theory/src/",
           "runKind": "executes",
@@ -17728,7 +18611,7 @@
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "packages/music-theory/test/",
           "runKind": "executes",
@@ -17737,7 +18620,35 @@
         {
           "built": true,
           "directory": true,
-          "job": "publish",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "packages/playback-engine/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/playback-engine/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "stage-draft",
+          "matched": true,
+          "path": "packages/playback-engine/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/playback-engine/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "packages/playback-engine/src/",
           "runKind": "executes",
@@ -17745,7 +18656,7 @@
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "packages/playback-engine/test/",
           "runKind": "executes",
@@ -17754,7 +18665,35 @@
         {
           "built": true,
           "directory": true,
-          "job": "publish",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "packages/review/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/review/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "stage-draft",
+          "matched": true,
+          "path": "packages/review/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/review/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "packages/review/src/",
           "runKind": "executes",
@@ -17762,7 +18701,7 @@
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "packages/review/test/",
           "runKind": "executes",
@@ -17771,7 +18710,35 @@
         {
           "built": true,
           "directory": true,
-          "job": "publish",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "packages/runtime-pack/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/runtime-pack/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "stage-draft",
+          "matched": true,
+          "path": "packages/runtime-pack/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/runtime-pack/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "packages/runtime-pack/src/",
           "runKind": "executes",
@@ -17779,7 +18746,7 @@
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "packages/runtime-pack/test/",
           "runKind": "executes",
@@ -17788,7 +18755,35 @@
         {
           "built": true,
           "directory": true,
-          "job": "publish",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "packages/sample-lab/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/sample-lab/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "stage-draft",
+          "matched": true,
+          "path": "packages/sample-lab/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/sample-lab/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "packages/sample-lab/src/",
           "runKind": "executes",
@@ -17796,7 +18791,7 @@
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "packages/sample-lab/test/",
           "runKind": "executes",
@@ -17805,7 +18800,35 @@
         {
           "built": true,
           "directory": true,
-          "job": "publish",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "packages/scene-mapper/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/playback-engine/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "stage-draft",
+          "matched": true,
+          "path": "packages/scene-mapper/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/playback-engine/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "packages/scene-mapper/src/",
           "runKind": "executes",
@@ -17813,7 +18836,7 @@
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "packages/scene-mapper/test/",
           "runKind": "executes",
@@ -17822,7 +18845,35 @@
         {
           "built": true,
           "directory": true,
-          "job": "publish",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "packages/schema/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/audio-engine/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "stage-draft",
+          "matched": true,
+          "path": "packages/schema/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/audio-engine/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "packages/schema/src/",
           "runKind": "executes",
@@ -17830,7 +18881,7 @@
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "packages/schema/test/",
           "runKind": "executes",
@@ -17839,7 +18890,35 @@
         {
           "built": true,
           "directory": true,
-          "job": "publish",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "packages/score-map/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/sample-lab/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "stage-draft",
+          "matched": true,
+          "path": "packages/score-map/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/sample-lab/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "packages/score-map/src/",
           "runKind": "executes",
@@ -17847,7 +18926,7 @@
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "packages/score-map/test/",
           "runKind": "executes",
@@ -17856,7 +18935,35 @@
         {
           "built": true,
           "directory": true,
-          "job": "publish",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "packages/test-kit/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/test-kit/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "stage-draft",
+          "matched": true,
+          "path": "packages/test-kit/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/test-kit/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "packages/test-kit/src/",
           "runKind": "executes",
@@ -17864,7 +18971,7 @@
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "packages/test-kit/test/",
           "runKind": "executes",
@@ -17873,7 +18980,35 @@
         {
           "built": true,
           "directory": true,
-          "job": "publish",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "packages/ui/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/ui/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "stage-draft",
+          "matched": true,
+          "path": "packages/ui/src/",
+          "runKind": "executes",
+          "via": "turbo run build → tsc packages/ui/tsconfig.json",
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        },
+        {
+          "built": true,
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "packages/ui/src/",
           "runKind": "executes",
@@ -17881,14 +19016,96 @@
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
           "matched": true,
           "path": "packages/ui/test/",
           "runKind": "executes",
           "via": "vitest packages/ui/vitest.config.ts"
         }
       ],
-      "runsCount": 52,
+      "runsCount": 53,
+      "secrets": [],
+      "sends": {
+        "assets": [
+          "file:dist-tarballs/*",
+          "files"
+        ],
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "tests": [
+        {
+          "config": "vitest.config.ts",
+          "files": 78,
+          "job": "verify",
+          "runner": "vitest",
+          "step": "Test"
+        }
+      ],
+      "triggers": [
+        {
+          "event": "push",
+          "tags": [
+            "v*"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/attest-build-provenance",
+        "actions/checkout",
+        "actions/setup-node",
+        "pnpm/action-setup",
+        "sigstore/cosign-installer"
+      ],
+      "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -17896,116 +19113,28 @@
         "opensIssues": false,
         "opensIssuesOnFailure": false,
         "opensPullRequests": false,
-        "packages": [
-          {
-            "dir": "packages/asset-index",
-            "name": "@motif-studio/asset-index",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/audio-engine",
-            "name": "@motif-studio/audio-engine",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/automation",
-            "name": "@motif-studio/automation",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/clip-engine",
-            "name": "@motif-studio/clip-engine",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/instrument-rack",
-            "name": "@motif-studio/instrument-rack",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/library",
-            "name": "@motif-studio/library",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/music-theory",
-            "name": "@motif-studio/music-theory",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/playback-engine",
-            "name": "@motif-studio/playback-engine",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/review",
-            "name": "@motif-studio/review",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/runtime-pack",
-            "name": "@motif-studio/runtime-pack",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/sample-lab",
-            "name": "@motif-studio/sample-lab",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/scene-mapper",
-            "name": "@motif-studio/scene-mapper",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/schema",
-            "name": "@motif-studio/schema",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/score-map",
-            "name": "@motif-studio/score-map",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/test-kit",
-            "name": "@motif-studio/test-kit",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/ui",
-            "name": "@motif-studio/ui",
-            "registry": "npm"
-          }
-        ],
-        "publishes": true,
-        "publishesTo": [
-          "npm"
-        ],
+        "publishes": false,
+        "publishesTo": [],
         "releases": false
       },
       "stages": [],
-      "tests": [
-        {
-          "config": "vitest.config.ts",
-          "files": 74,
-          "job": "publish",
-          "runner": "vitest",
-          "step": "Test"
-        }
-      ],
       "triggers": [
         {
-          "event": "release",
-          "types": [
-            "published"
-          ]
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "23 3 * * 0",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
         }
       ],
       "uses": [
         "actions/checkout",
-        "actions/setup-node",
-        "pnpm/action-setup"
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
       ],
       "usesWorkflowToken": false
     },
@@ -19180,12 +20309,16 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "9d7c3fa5d49b719bdaa744b29d48de3d6859fc33",
-    "tracked": 594
+    "commit": "320db72f9bd754db9e9092a0d6654c1ad1d45681",
+    "tracked": 600
   },
   "landings": [
     {
       "readers": [
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        },
         {
           "by": "packages/schema/test/workspace-health.test.ts",
           "call": "readFileSync",
@@ -19538,6 +20671,17 @@
         }
       ],
       "target": "packages/ui",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "CONTRIBUTING.md",
+          "call": "--prefix",
+          "confidence": "text"
+        }
+      ],
+      "target": "site",
       "writers": []
     },
     {
@@ -20024,8 +21168,8 @@
       "manifest": "package.json",
       "name": "@eslint/js",
       "purl": "pkg:npm/%40eslint/js",
-      "range": "^9.27.0",
-      "version": "9.39.4",
+      "range": "^10.0.1",
+      "version": "10.0.1",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -20054,8 +21198,8 @@
       "manifest": "package.json",
       "name": "eslint",
       "purl": "pkg:npm/eslint",
-      "range": "^9.27.0",
-      "version": "9.39.4",
+      "range": "^10.13.0",
+      "version": "10.16.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -20277,6 +21421,16 @@
       "range": "workspace:*",
       "unknown": "a workspace dependency moves with the tree",
       "version": null
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/clip-engine/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "pnpm-lock.yaml"
     },
     {
       "field": "devDependencies",
@@ -20722,6 +21876,16 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "packages/scene-mapper/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/scene-mapper/package.json",
       "name": "typescript",
       "purl": "pkg:npm/typescript",
       "range": "^5.8.0",
@@ -20762,6 +21926,16 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "packages/schema/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/schema/package.json",
       "name": "typescript",
       "purl": "pkg:npm/typescript",
       "range": "^5.8.0",
@@ -20797,6 +21971,16 @@
       "range": "workspace:*",
       "unknown": "a workspace dependency moves with the tree",
       "version": null
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/score-map/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "pnpm-lock.yaml"
     },
     {
       "field": "devDependencies",
@@ -21090,7 +22274,7 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 77,
+  "testFiles": 81,
   "unassigned": [],
   "workspaces": [
     "apps/studio",

@@ -7,6 +7,7 @@ import { snapToScale, transposeDiatonic } from "./scales.js";
 
 /** Transpose all notes by semitones */
 export function transpose(notes: readonly NoteEvent[], semitones: number): NoteEvent[] {
+  if (!Number.isFinite(semitones)) return notes.map((n) => ({ ...n }));
   return notes.map((n) => ({
     ...n,
     pitch: Math.max(0, Math.min(127, n.pitch + semitones)),
@@ -24,7 +25,7 @@ export function transposeInKey(notes: readonly NoteEvent[], degrees: number, key
 /** Invert melodically around a pivot pitch */
 export function invert(notes: readonly NoteEvent[], pivot?: number): NoteEvent[] {
   if (notes.length === 0) return [];
-  const p = pivot ?? notes[0].pitch;
+  const p = pivot !== undefined && Number.isFinite(pivot) ? pivot : notes[0].pitch;
   return notes.map((n) => ({
     ...n,
     pitch: Math.max(0, Math.min(127, 2 * p - n.pitch)),
@@ -36,12 +37,12 @@ export function reverse(notes: readonly NoteEvent[]): NoteEvent[] {
   if (notes.length === 0) return [];
   const sorted = [...notes].sort((a, b) => a.startTick - b.startTick);
   const first = sorted[0].startTick;
-  const last = sorted[sorted.length - 1].startTick + sorted[sorted.length - 1].durationTicks;
+  const last = Math.max(...sorted.map((n) => n.startTick + n.durationTicks));
   const totalLen = last - first;
 
   return sorted.map((n) => ({
     ...n,
-    startTick: first + totalLen - (n.startTick - first) - n.durationTicks,
+    startTick: Math.max(0, first + totalLen - (n.startTick - first) - n.durationTicks),
   }));
 }
 
@@ -52,9 +53,10 @@ export function octaveShift(notes: readonly NoteEvent[], octaves: number): NoteE
 
 /** Rhythm stretch/compress — multiply all tick positions and durations */
 export function rhythmScale(notes: readonly NoteEvent[], factor: number): NoteEvent[] {
+  if (!Number.isFinite(factor) || factor <= 0) return notes.map((n) => ({ ...n }));
   return notes.map((n) => ({
     ...n,
-    startTick: Math.round(n.startTick * factor),
+    startTick: Math.max(0, Math.round(n.startTick * factor)),
     durationTicks: Math.max(1, Math.round(n.durationTicks * factor)),
   }));
 }

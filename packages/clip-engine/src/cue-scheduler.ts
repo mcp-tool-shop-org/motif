@@ -66,7 +66,8 @@ function tickToBar(tick: number, bpm: number, beatsPerBar: number): number {
 
 function tickToBeat(tick: number, bpm: number, beatsPerBar: number): number {
   const tpb = ticksPerBar(bpm, beatsPerBar);
-  return Math.floor((tick % tpb) / TICKS_PER_BEAT);
+  const mod = ((tick % tpb) + tpb) % tpb;
+  return Math.floor(mod / TICKS_PER_BEAT);
 }
 
 // ── Core functions ──

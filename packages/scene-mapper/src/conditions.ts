@@ -9,9 +9,11 @@ export function evaluateCondition(
   state: RuntimeMusicState,
 ): ConditionEvaluation {
   const { field, op, value } = condition;
-  // Cast to Record for dynamic field access — RuntimeMusicState fields are
-  // known at design time but looked up by the string `field` at runtime.
-  const actualValue: unknown = (state as Record<string, unknown>)[field];
+  // Guard against Object.prototype lookups (e.g., toString, constructor, __proto__)
+  const hasOwn = Object.prototype.hasOwnProperty.call(state, field);
+  const actualValue: unknown = hasOwn
+    ? (state as Record<string, unknown>)[field]
+    : undefined;
 
   // Missing field — always fails
   if (actualValue === undefined) {
