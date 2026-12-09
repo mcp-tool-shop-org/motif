@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-08
+
+### Security & Supply Chain
+- **OpenSSF Scorecard & Best Practices hardening:** Added weekly OpenSSF Scorecard workflow (`#42`), `SECURITY.md` / `CONTRIBUTING.md` governance updates, pinned workflow actions to 40-char commit SHAs (including `sigstore/cosign-installer` in `release.yml`), and added the OpenSSF Best Practices Passing badge (`#43`, `#44`, `#45`)
+- **Property fuzzing:** Added `fast-check` property-based fuzz tests and input bounds hardening across parsing/scheduling/mapping modules (`#43`)
+- **Dependency audit remediation:** Cleared root `pnpm audit` advisories via `vitest` 4 and `minimatch` overrides (`#40`), and enforced the `pnpm audit --prod --audit-level=high` gate in CI (`#38`)
+
+### Fixed
+- **CI & tooling:** Consolidated Dependabot actions, added PR site build verification in `pages.yml`, upgraded to ESLint 10 (`#41`), and pinned Atlas `1.28.0` (`#39`)
+- **Release workflow:** Added `verify` to `publish-npm` `needs:` in `.github/workflows/release.yml` so `needs.verify.outputs.tag` and `needs.verify.outputs.version` resolve on tag pushes
+
 ## [1.3.1] - 2026-12-01
 
 - fix(deps): migrate pnpm overrides to pnpm-workspace.yaml and resolve 78 advisories (#35)
